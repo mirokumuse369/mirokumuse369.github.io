@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="暦の国ポータル｜干支の住人60の公式ポータル。今日の運勢と今日の住人ランキング、60人の住人図鑑、あなたの住人診断。運営 @mirokumuse369" />
+    <link rel="icon" href="data:," />
+    <title>暦の国ポータル｜干支の住人60</title>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-D41C7TE7TP"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-D41C7TE7TP');
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]), a.btn, a.chip-link { min-height: 2.25rem; }
+      :root{
+        --bg:#F7F2E9; --bg-soft:#EFE6CF; --card:#FFFDF6; --card2:#FBF6E9;
+        --ink:#2B2440; --ink-soft:#5A5470; --ink-faint:#7C7594;
+        --line:#DDD0AE; --line-soft:#E7DCC0;
+        --gold:#A9864A; --gold-deep:#85662F; --gold-pale:#F0DFae;
+        --purple:#6B6284; --navy:#2B2440; --navy-deep:#211B33;
+        --wood:#5F7D4F; --fire:#B4503F; --earth:#A97E2F; --metal:#757A87; --water:#3E5C76;
+        --shadow:0 2px 14px rgba(43,36,64,.09);
+        --shadow-lg:0 10px 34px rgba(43,36,64,.16);
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#141126; --bg-soft:#1B1735; --card:#1F1A3D; --card2:#251F47;
+          --ink:#F0E9D6; --ink-soft:#C0BAD4; --ink-faint:#9A94B4;
+          --line:#453D6B; --line-soft:#383158;
+          --gold:#C9A45C; --gold-deep:#DDBB77; --gold-pale:#4A3D14;
+          --purple:#9A90BC; --navy:#2B2440; --navy-deep:#0E0B20;
+          --wood:#8FAE7C; --fire:#D98A76; --earth:#D3AC58; --metal:#A8AEC0; --water:#8FB0CC;
+          --shadow:0 2px 14px rgba(0,0,0,.35);
+          --shadow-lg:0 10px 34px rgba(0,0,0,.5);
+        }
+      }
+      *{box-sizing:border-box}
+      html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+      @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+      body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",sans-serif;font-size:16px;line-height:1.75}
+      img{max-width:100%;display:block}
+      a{color:var(--gold-deep)}
+      .wrap{max-width:1060px;margin:0 auto;padding:0 18px}
+      h1,h2,h3{font-family:"Shippori Mincho B1",serif;line-height:1.4}
+      .sec{padding:52px 0 8px}
+      .sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+      .sec-head h2{font-size:clamp(24px,4.5vw,32px);font-weight:800;margin:0;letter-spacing:.04em}
+      .sec-head .en{font-size:12px;letter-spacing:.28em;color:var(--gold-deep);font-weight:700}
+      .sec-lead{color:var(--ink-soft);margin:4px 0 22px;max-width:44em}
+      .gold-rule{width:56px;height:2px;background:var(--gold);border-radius:2px;margin:14px 0 0}
+
+      /* ---------- hero ---------- */
+      .hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-deep) 78%);color:#F4EDD9;position:relative;overflow:hidden}
+      .hero::after{content:"";position:absolute;inset:10px;border:1px solid rgba(201,164,92,.35);border-radius:6px;pointer-events:none}
+      .hero-in{max-width:1060px;margin:0 auto;padding:46px 26px 40px;position:relative;z-index:1}
+      .hero-top{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+      .hero-icon{width:104px;height:104px;border-radius:50%;border:2px solid var(--gold);background:#F7F2E9;object-fit:cover;flex:none}
+      .hero h1{font-size:clamp(34px,7vw,52px);font-weight:800;letter-spacing:.08em;margin:0;color:#FBF6E9}
+      .hero h1 .gold{color:#DDBB77}
+      .hero .sub{font-size:clamp(15px,2.6vw,18px);color:#D9D2BC;margin:6px 0 0;font-family:"Shippori Mincho B1",serif;letter-spacing:.05em}
+      .hero .lead{color:#CFC8B2;max-width:46em;margin:18px 0 0;font-size:15px}
+      .hero-nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+      .hero-nav a{display:inline-flex;align-items:center;padding:8px 16px;border:1px solid rgba(221,187,119,.55);border-radius:99px;color:#F4EDD9;text-decoration:none;font-size:14px;font-weight:500;background:rgba(255,255,255,.04)}
+      .hero-nav a:hover{background:rgba(221,187,119,.16)}
+      .hero-nav a.solid{background:#DDBB77;color:#2B2440;border-color:#DDBB77;font-weight:700}
+      .hero-today{margin-top:26px;background:rgba(247,242,233,.07);border:1px solid rgba(221,187,119,.35);border-radius:12px;padding:16px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+      .hero-today .date{font-family:"Shippori Mincho B1",serif;font-size:19px;font-weight:700;color:#FBF6E9;white-space:nowrap}
+      .hero-today .pill{display:inline-block;background:#DDBB77;color:#2B2440;font-weight:700;font-size:13px;border-radius:99px;padding:2px 12px}
+      .hero-today p{margin:0;color:#D9D2BC;font-size:14.5px;flex:1;min-width:220px}
+      .hero-today p b{color:#FBF6E9}
+
+      /* ---------- today ---------- */
+      .today-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:start}
+      @media (max-width:820px){.today-grid{grid-template-columns:1fr}}
+      .card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+      .top1{overflow:hidden}
+      .top1 .imgbox{position:relative}
+      .top1 .imgbox img{width:100%;aspect-ratio:3/2;object-fit:cover}
+      .rank-badge{position:absolute;top:12px;left:12px;background:var(--navy);color:#F7F2E9;font-weight:700;font-size:13px;border-radius:99px;padding:5px 14px;border:1px solid var(--gold)}
+      .top1 .body{padding:20px 22px 22px}
+      .top1 .name{font-family:"Shippori Mincho B1",serif;font-size:34px;font-weight:800;margin:0;line-height:1.25}
+      .top1 .name .reading{font-size:16px;color:var(--ink-soft);font-weight:500;margin-left:8px}
+      .chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+      .chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;border:1px solid var(--line);border-radius:99px;padding:3px 11px;background:var(--card2);color:var(--ink-soft)}
+      .chip .dot{width:9px;height:9px;border-radius:50%;background:var(--c,#999);flex:none}
+      .catch{font-family:"Shippori Mincho B1",serif;font-size:17.5px;font-weight:700;margin:8px 0 6px}
+      .reason{background:var(--bg-soft);border-radius:10px;padding:12px 14px;font-size:14px;color:var(--ink-soft);margin:12px 0}
+      .reason b{color:var(--ink)}
+      .roku-line{border-top:1px dashed var(--line);margin-top:14px;padding-top:12px;font-size:14.5px}
+      .roku-line .who{color:var(--gold-deep);font-weight:700;font-size:12.5px;letter-spacing:.12em}
+      .roku-line p{margin:2px 0 0;font-family:"Shippori Mincho B1",serif;font-size:16.5px}
+      .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--navy);color:#F7F2E9;text-decoration:none;font-weight:700;font-size:15px;border-radius:10px;padding:11px 20px;border:1px solid var(--navy);cursor:pointer;font-family:inherit}
+      .btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+      @media (prefers-color-scheme: dark){.btn.gold{color:#211B33}}
+      .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+      .btn:hover{filter:brightness(1.1)}
+      .rank-card{padding:20px 22px}
+      .rank-card h3{margin:0 0 4px;font-size:19px}
+      .rank-card .note{font-size:13px;color:var(--ink-faint);margin:0 0 12px}
+      .rank-list{list-style:none;margin:0;padding:0}
+      .rank-list li{display:flex;align-items:center;gap:12px;padding:9px 6px;border-bottom:1px solid var(--line-soft);cursor:pointer;border-radius:8px}
+      .rank-list li:last-child{border-bottom:none}
+      .rank-list li:hover{background:var(--card2)}
+      .rank-list img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--c,#ccc);flex:none}
+      .rank-num{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:19px;width:26px;text-align:center;color:var(--gold-deep);flex:none}
+      .rank-list .rname{font-weight:700;font-size:15.5px}
+      .rank-list .rmeta{font-size:12.5px;color:var(--ink-soft)}
+      .rank-list .score{margin-left:auto;font-size:12px;font-weight:700;color:var(--ink-soft);background:var(--bg-soft);border-radius:99px;padding:2px 10px;white-space:nowrap}
+      .worst{margin-top:16px;border-top:1px dashed var(--line);padding-top:12px}
+      .worst h4{margin:0 0 6px;font-size:14px;color:var(--ink-soft)}
+      .worst p{margin:0;font-size:14px;color:var(--ink-soft)}
+      .date-row{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-bottom:18px}
+      .date-row label{font-size:13px;font-weight:700;color:var(--ink-soft);display:block;margin-bottom:4px}
+      input[type="date"]{min-height:48px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;color-scheme:light dark}
+      input[type="date"]:focus{outline:2px solid var(--gold);outline-offset:1px}
+      .day-theme{padding:20px 22px;margin-bottom:20px}
+      .day-theme h3{margin:0 0 6px;font-size:19px}
+      .day-theme h3 .gz{color:var(--gold-deep)}
+      .day-theme p{margin:0;color:var(--ink-soft);font-size:15px}
+      .day-theme .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+      .day-theme .act{font-size:13px;font-weight:700;background:var(--bg-soft);border-radius:99px;padding:4px 13px}
+
+      /* ---------- finder ---------- */
+      .finder{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+      @media (max-width:820px){.finder{grid-template-columns:1fr}}
+      .finder-form{padding:22px}
+      .finder-form h3{margin:0 0 6px;font-size:19px}
+      .finder-form p{color:var(--ink-soft);font-size:14.5px;margin:0 0 14px}
+      .finder-form .row{display:flex;gap:10px;flex-wrap:wrap}
+      .finder-form input[type="date"]{flex:1;min-width:180px}
+      .finder-result{min-height:120px}
+      .finder-empty{padding:26px 22px;color:var(--ink-faint);font-size:14.5px;text-align:center;border:1px dashed var(--line);border-radius:14px;background:var(--card2)}
+      .res-mini{display:flex;gap:16px;padding:18px;align-items:center;cursor:pointer}
+      .res-mini img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--c,#ccc);flex:none}
+      .res-mini .n{font-family:"Shippori Mincho B1",serif;font-size:24px;font-weight:800;line-height:1.3}
+      .res-mini .c{font-size:14px;color:var(--ink-soft);margin-top:2px}
+      .cta-box{margin-top:16px;padding:16px 18px;font-size:14.5px;color:var(--ink-soft)}
+      .cta-box b{color:var(--ink)}
+      .cta-box .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+
+      /* ---------- about ---------- */
+      .about-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+      @media (max-width:820px){.about-grid{grid-template-columns:1fr}}
+      .about-card{padding:20px 22px}
+      .about-card h3{margin:0 0 8px;font-size:18px}
+      .about-card h3 .num{color:var(--gold-deep);font-size:14px;letter-spacing:.1em;display:block;font-family:"Noto Sans JP",sans-serif;font-weight:700}
+      .about-card p{margin:0;font-size:14.5px;color:var(--ink-soft)}
+      .axis-table{width:100%;border-collapse:collapse;margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14.5px}
+      .axis-table th,.axis-table td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line-soft);vertical-align:top}
+      .axis-table th{background:var(--bg-soft);font-size:13px;white-space:nowrap}
+      .axis-table tr:last-child td{border-bottom:none}
+      @media (max-width:640px){.axis-table th{white-space:normal}}
+
+      /* ---------- index ---------- */
+      .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+      .toolbar input[type="search"]{flex:1;min-width:200px;min-height:48px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px}
+      .toolbar input[type="search"]:focus{outline:2px solid var(--gold);outline-offset:1px}
+      .fchips{display:flex;gap:8px;flex-wrap:wrap}
+      .fchip{border:1px solid var(--line);background:var(--card);color:var(--ink-soft);border-radius:99px;padding:7px 15px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+      .fchip .dot{width:9px;height:9px;border-radius:50%;background:var(--c,#999)}
+      .fchip[aria-pressed="true"]{background:var(--navy);color:#F7F2E9;border-color:var(--navy)}
+      .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:16px}
+      .rcard{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);cursor:pointer;text-align:left;font:inherit;padding:0;width:100%;color:var(--ink)}
+      .rcard:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px)}
+      @media (prefers-reduced-motion: reduce){.rcard:hover{transform:none}}
+      .rcard{transition:box-shadow .18s,transform .18s}
+      .rcard .thumb{position:relative}
+      .rcard .thumb img{width:100%;aspect-ratio:3/2;object-fit:cover}
+      .rcard .no{position:absolute;top:8px;left:8px;background:rgba(33,27,51,.82);color:#F7F2E9;font-size:11.5px;font-weight:700;border-radius:99px;padding:2px 10px}
+      .rcard .bd{padding:13px 15px 15px}
+      .rcard .nm{font-family:"Shippori Mincho B1",serif;font-size:21px;font-weight:800;line-height:1.3}
+      .rcard .nm .rd{font-size:12.5px;color:var(--ink-faint);font-weight:500;margin-left:6px;font-family:"Noto Sans JP",sans-serif}
+      .rcard .gz{font-size:12.5px;font-weight:700;color:var(--ink-soft);display:flex;align-items:center;gap:6px;margin-top:3px}
+      .rcard .gz .dot{width:9px;height:9px;border-radius:50%;background:var(--c)}
+      .rcard .ct{font-size:13.5px;color:var(--ink-soft);margin-top:6px;line-height:1.6}
+      .count-line{font-size:13.5px;color:var(--ink-faint);margin:0 0 12px}
+      .map-fig{margin:0}
+      .map-fig img{border-radius:14px;border:1px solid var(--line);box-shadow:var(--shadow);width:100%}
+      .map-fig figcaption{font-size:13.5px;color:var(--ink-faint);margin-top:10px}
+
+      /* ---------- media ---------- */
+      .media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:16px}
+      .mcard{padding:20px 22px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink)}
+      a.mcard:hover{box-shadow:var(--shadow-lg)}
+      .mcard .plat{font-size:12px;font-weight:700;letter-spacing:.22em;color:var(--gold-deep)}
+      .mcard h3{margin:0;font-size:19px}
+      .mcard p{margin:0;font-size:14px;color:var(--ink-soft);flex:1}
+      .mcard .go{font-weight:700;font-size:14px;color:var(--gold-deep);margin-top:8px}
+      .mcard.soon{opacity:.75;border-style:dashed}
+      footer{margin-top:64px;background:var(--navy-deep);color:#CFC8B2}
+      footer .wrap{padding-top:34px;padding-bottom:38px}
+      footer h2{color:#FBF6E9;font-size:20px;margin:0 0 8px}
+      footer p{font-size:13.5px;margin:6px 0;max-width:52em}
+      footer a{color:#DDBB77}
+
+      /* ---------- modal ---------- */
+      .overlay{position:fixed;inset:0;background:rgba(20,16,38,.62);display:none;align-items:flex-end;justify-content:center;z-index:50;padding:0}
+      .overlay.open{display:flex}
+      .sheet{background:var(--bg);color:var(--ink);width:100%;max-width:680px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:0 0 28px;box-shadow:var(--shadow-lg)}
+      @media (min-width:700px){.overlay{align-items:center;padding:20px}.sheet{border-radius:18px}}
+      .sheet .heroimg{position:relative}
+      .sheet .heroimg img{width:100%;aspect-ratio:3/2;object-fit:cover}
+      .sheet .close{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:19px;cursor:pointer;line-height:1}
+      .sheet .inner{padding:20px 24px 0}
+      .sheet h3{font-size:30px;margin:0;font-weight:800}
+      .sheet h3 .reading{font-size:15px;color:var(--ink-soft);font-weight:500;margin-left:8px}
+      .sheet .epi{color:var(--gold-deep);font-weight:700;font-size:14px;margin:2px 0 0}
+      .sheet h4{font-size:15px;margin:20px 0 6px;border-left:4px solid var(--gold);padding-left:10px}
+      .sheet p{margin:0;font-size:15px;color:var(--ink-soft)}
+      .sheet ul{margin:0;padding-left:1.2em;font-size:15px;color:var(--ink-soft)}
+      .tagrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+      .matchbtn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px 6px 6px;font:inherit;font-size:14px;font-weight:700;color:var(--ink);cursor:pointer}
+      .matchbtn img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+      .matchbtn small{font-weight:500;color:var(--ink-soft)}
+    </style>
+  </head>
+  <body>
+    <div class="hero">
+      <div class="hero-in">
+        <div class="hero-top">
+          <img class="hero-icon" src="assets/roku-icon.webp" alt="暦の国の案内役・ろくちゃん" width="360" height="360" />
+          <div>
+            <h1>暦の国<span class="gold">ポータル</span></h1>
+            <p class="sub">干支の住人60 ― 生まれた日の干支でめぐる、暦の国の住人たち</p>
+          </div>
+        </div>
+        <p class="lead">「暦の国」は、四柱推命と算命学の干支（六十干支）を、60人の「住人」として描く占いの世界です。案内役は、額に金の三日月をいただく ろくちゃん。このポータルでは、今日の運勢と今日の住人ランキング、その日その場で計算してお届けします。あなたの住人を探す診断と、全60人の図鑑もこちらから。</p>
+        <nav class="hero-nav" aria-label="ページ内メニュー">
+          <a href="#today">今日の運勢</a>
+          <a href="#finder">あなたの住人を探す</a>
+          <a href="#zukan">住人図鑑60</a>
+          <a href="#about">暦の国について</a>
+          <a href="#media" class="solid">毎日の発信を見る</a>
+        </nav>
+        <div class="hero-today" id="heroToday" aria-live="polite">
+          <span class="date" id="heroDate">読み込み中…</span>
+          <span class="pill" id="heroGz"></span>
+          <p id="heroTopLine"></p>
+        </div>
+      </div>
+    </div>
+
+    <main class="wrap">
+      <!-- 今日の運勢 -->
+      <section class="sec" id="today">
+        <div class="sec-head"><h2>今日の運勢</h2><span class="en">TODAY</span></div>
+        <p class="sec-lead">その日の干支と60人の住人との関係（五行の相生・相剋、日支の六合・三合・沖など）を点数化した「住人ランキング」を、ブラウザの中で計算しています。順位は計算結果そのまま。解釈で動かすことはしません。日付を変えれば、別の日のランキングも見られます。</p>
+        <div class="date-row">
+          <div>
+            <label for="datePick">日付を選ぶ</label>
+            <input type="date" id="datePick" />
+          </div>
+          <button class="btn ghost" id="backToday" type="button">今日に戻る</button>
+        </div>
+        <div class="card day-theme" id="dayTheme"></div>
+        <div class="today-grid">
+          <article class="card top1" id="top1Card"></article>
+          <div class="card rank-card">
+            <h3 id="rankTitle">住人ランキング TOP5</h3>
+            <p class="note">タップすると、その住人の図鑑が開きます。</p>
+            <ol class="rank-list" id="rankList"></ol>
+            <div class="worst">
+              <h4>今日は慎重にいきたい住人（下位3人）</h4>
+              <p id="worstList"></p>
+              <p style="margin-top:8px">下位は「悪い日」ではなく、ペースを落として丁寧に過ごすと実る日として読んでいます。毎朝の詳しい運勢（六曜・分野別の運勢つき）は Instagram で投稿しています。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- あなたの住人 -->
+      <section class="sec" id="finder">
+        <div class="sec-head"><h2>あなたの住人を探す</h2><span class="en">YOUR RESIDENT</span></div>
+        <p class="sec-lead">住人は「生まれた日の干支（日柱）」で決まります。生年月日を入れると、その日の干支から住人が分かります。入力した日付は、このページの中だけで計算され、どこにも送られません。</p>
+        <div class="finder">
+          <div class="card finder-form">
+            <h3>生年月日から探す</h3>
+            <p>日柱の切り替わりは 0時 とする方式です（命式ツールと同じ方式）。</p>
+            <div class="row">
+              <input type="date" id="birthInput" min="1920-01-01" max="2100-12-31" aria-label="生年月日" />
+              <button class="btn gold" id="birthBtn" type="button">住人を調べる</button>
+            </div>
+            <div class="card cta-box" style="box-shadow:none;margin-top:18px">
+              <b>もっと詳しく知りたい方へ</b><br />
+              四柱・中心星・大運まで出す「命式ツール」は下のボタンから直接開けます。住人に副軸を重ねて読む無料プチ鑑定は Instagram @mirokumuse369 から（投稿に「鑑定希望」とコメントすると受けられます）。
+              <div class="btns">
+                <a class="btn gold" href="https://mirokumuse369.github.io/meishiki-tool/" target="_blank" rel="noopener">命式ツールで詳しく調べる</a>
+                <a class="btn" href="https://www.instagram.com/mirokumuse369/" target="_blank" rel="noopener">Instagramを開く</a>
+              </div>
+            </div>
+          </div>
+          <div class="finder-result" id="finderResult">
+            <div class="finder-empty">生年月日を入れて「住人を調べる」を押すと、あなたの住人がここに現れます。</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 暦の国について -->
+      <section class="sec" id="about">
+        <div class="sec-head"><h2>暦の国について</h2><span class="en">ABOUT</span></div>
+        <p class="sec-lead">土台は四柱推命・算命学の計算（干支・通変星・十二運・五行）。その上に「暦の国の住人」という解釈の世界を重ねた、@mirokumuse369 のオリジナルの占い体系です。読みは断定ではなく「傾向」としてお届けします。</p>
+        <div class="about-grid">
+          <div class="card about-card">
+            <h3><span class="num">その1</span>住人は60人</h3>
+            <p>生まれた日の干支は60通り。その1つひとつに名前と暮らしがあります。甲子なら「樹始（じゅし）」、乙丑なら「花蓄（かちく）」。動物ではなく、暦の国に暮らす人々として描いているのが、この体系の約束です。</p>
+          </div>
+          <div class="card about-card">
+            <h3><span class="num">その2</span>案内役は ろくちゃん</h3>
+            <p>額に金の三日月をいただく、まるい案内役。住人全員の額にも小さな三日月があり、「同じ国の民」の証になっています。毎朝の運勢でも、ろくちゃんからの一言を添えています。</p>
+          </div>
+          <div class="card about-card">
+            <h3><span class="num">その3</span>順位は計算だけ</h3>
+            <p>毎日の住人ランキングは、その日の干支との関係を機械的に点数化したもの。1位の理由（どの関係で何点か）は、いつでも説明できる形にしています。先に出して、後で答え合わせができる土台にするためです。</p>
+          </div>
+        </div>
+        <table class="axis-table" aria-label="分類の5つの軸">
+          <tr><th>軸</th><th>内容</th><th>分かること</th></tr>
+          <tr><td><b>第1軸・住人</b></td><td>日柱の60干支</td><td>性格の核、強みとつまずきどころ、仕事・恋愛・金運の傾向</td></tr>
+          <tr><td><b>第2軸・中心星</b></td><td>算命学の十大主星（人体図の中央）</td><td>生き方の核、才能の出方</td></tr>
+          <tr><td><b>第3軸・エネルギーの巡り</b></td><td>十二大従星のエネルギー合計を3段階に</td><td>「燃える／巡る／溜める」— 力の巡り方の傾向</td></tr>
+          <tr><td><b>第4軸・五行バランス型</b></td><td>四柱の五行カウント（最多と最少）</td><td>表に出る色と、補うと整う色</td></tr>
+          <tr><td><b>第5軸・天中殺</b></td><td>日柱の空亡（6グループ）</td><td>裏テーマ・空白の領域（鑑定とnoteの深掘りで扱います）</td></tr>
+        </table>
+      </section>
+
+      <!-- 図鑑 -->
+      <section class="sec" id="zukan">
+        <div class="sec-head"><h2>住人図鑑60</h2><span class="en">RESIDENTS</span></div>
+        <p class="sec-lead">暦の国の住人、全60人。干支の循環順（甲子から癸亥）に並んでいます。名前・読み・干支で検索でき、五行で絞り込めます。気になる住人をタップすると、性格の核から相性まで読めます。</p>
+        <div class="toolbar">
+          <input type="search" id="searchBox" placeholder="名前・読み・干支で検索（例：樹始、じゅし、甲子）" aria-label="住人を検索" />
+          <div class="fchips" id="elFilters" role="group" aria-label="五行で絞り込み"></div>
+        </div>
+        <p class="count-line" id="countLine"></p>
+        <div class="grid" id="resGrid"></div>
+      </section>
+
+      <!-- マップ -->
+      <section class="sec" id="map">
+        <div class="sec-head"><h2>暦の国マップ</h2><span class="en">MAP</span></div>
+        <p class="sec-lead">60人の住人を一枚に並べた、暦の国の全体図です。自分の住人が国のどこにいるか、眺めて探してみてください。</p>
+        <figure class="map-fig">
+          <img src="assets/koyomi-map.jpg" alt="干支の住人60 全員を干支順に並べた暦の国マップ" width="1600" height="1261" loading="lazy" />
+          <figcaption>暦の国マップ｜干支の住人60（甲子〜癸亥）。詳しい1人ずつの読みは上の図鑑から。</figcaption>
+        </figure>
+      </section>
+
+      <!-- 媒体 -->
+      <section class="sec" id="media">
+        <div class="sec-head"><h2>毎日の発信</h2><span class="en">FOLLOW</span></div>
+        <p class="sec-lead">暦の国は、毎日の発信で育っている国です。媒体ごとに役割を分けています。入口はここに集約しました。</p>
+        <div class="media-grid">
+          <a class="card mcard" href="https://www.instagram.com/mirokumuse369/" target="_blank" rel="noopener">
+            <span class="plat">INSTAGRAM</span>
+            <h3>@mirokumuse369</h3>
+            <p>毎朝の運勢カルーセル（今日の住人ランキングつき）と、月・水・金の住人リール。無料プチ鑑定の受付もこちら。</p>
+            <span class="go">Instagramを見る →</span>
+          </a>
+          <a class="card mcard" href="https://www.threads.net/@mirokumuse369" target="_blank" rel="noopener">
+            <span class="plat">THREADS</span>
+            <h3>@mirokumuse369</h3>
+            <p>毎朝の一言運勢。今日の住人1位とTOP3を短く。朝のひと息にどうぞ。</p>
+            <span class="go">Threadsを見る →</span>
+          </a>
+          <a class="card mcard" href="https://note.com/mirokumuse369" target="_blank" rel="noopener">
+            <span class="plat">NOTE</span>
+            <h3>mirokumuse369</h3>
+            <p>月・水・金に、住人の深掘りと週の暦の読み。図鑑で気になった住人の続きはここで。</p>
+            <span class="go">noteを読む →</span>
+          </a>
+          <a class="card mcard" href="https://www.youtube.com/@rokuchan_koyomi" target="_blank" rel="noopener">
+            <span class="plat">YOUTUBE</span>
+            <h3>ろくちゃんと暦の国</h3>
+            <p>子ども向けにアレンジした住人図鑑。毎日のショートと、土曜のランキング長尺でお届けします。</p>
+            <span class="go">YouTubeを見る →</span>
+          </a>
+          <a class="card mcard" href="https://x.com/mirokumuse369" target="_blank" rel="noopener">
+            <span class="plat">X</span>
+            <h3>@mirokumuse369</h3>
+            <p>一言運勢とランキングを届ける入口です。今日の住人1位とTOP3を短くお届けします。</p>
+            <span class="go">Xを見る →</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <h2>暦の国ポータル</h2>
+        <p>運営：<a href="https://www.instagram.com/mirokumuse369/" target="_blank" rel="noopener">@mirokumuse369</a>（干支の住人60／四柱推命・算命学）</p>
+        <p>このページの占いは、四柱推命・算命学の計算に基づく傾向の読みです。出来事や性格を断定するものではありません。日々の選択の、小さな道しるべとしてお楽しみください。</p>
+        <p>今日の運勢とランキングは、このページを開いた端末の中で日付から計算しています（サーバーへの送信はありません）。</p>
+      </div>
+    </footer>
+
+    <!-- 住人詳細 -->
+    <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="住人の詳細">
+      <div class="sheet" id="sheet"></div>
+    </div>
+
+    <script>
+const RESIDENTS=[{"no": 1, "k": "甲子", "n": "樹始", "r": "じゅし", "el": "木", "yy": "陽", "img": "大樹", "br": "子", "sea": "冬", "epi": "真冬の夜の大樹の守り手", "catch": "静かな水辺で、まっすぐ伸びる人", "sum": "学びを吸収して伸びる、芯のまっすぐな成長型。", "core": "水に育てられる大樹のように、知識や経験を吸収することで力をつけるタイプ。まっすぐ伸びようとする誠実さが核にある一方、沐浴の不安定さもあり、環境の「水質」（情報・人間関係）に左右されやすい繊細さを併せ持つ。", "str": ["吸収力と学習の速さ", "筋を通す誠実さ", "長期で伸び続ける成長力"], "weak": ["考えすぎて動き出しが遅い", "環境が悪いと一気に萎れてしまう", "プライドが高く、助けを求めるのが苦手"], "work": "研究・企画・専門職など、学びがそのまま力になる環境で強い。短期決戦より、時間をかけて育てる長期型の仕事で真価を発揮する。", "love": "一途で真面目。言葉より態度で示すタイプで、相手の知性や誠実さに惹かれる。", "money": "知識と資格への投資が回収できるタイプ。投機より、積み上げ型の資産形成と相性が良い。", "roku": "根を張る時期は、静かでいい。", "good": [{"n": "花蓄", "k": "乙丑", "rel": "丑の住人（六合）"}, {"n": "海結", "k": "壬申", "rel": "申の住人（三合）"}, {"n": "岳躍", "k": "戊辰", "rel": "辰の住人（三合）"}], "clash": [{"n": "剣昼", "k": "庚午", "rel": "午の住人（沖）"}]}, {"no": 2, "k": "乙丑", "n": "花蓄", "r": "かちく", "el": "木", "yy": "陰", "img": "草花", "br": "丑", "sea": "冬", "epi": "冬の終わりの草花の織り手", "catch": "目立たずとも、着実に蓄える暮らしの実務家", "sum": "しなやかで現実的。時間を味方につける貯蓄型。", "core": "草花のしなやかさと、大地に蓄える丑の堅実さを併せ持つ。派手さはないが、どんな環境にも根を張る適応力があり、衰の落ち着きが「無理をしない強さ」になっている。", "str": ["粘り強さと継続力", "金銭・生活感覚の確かさ", "どんな環境にも適応するしなやかさ"], "weak": ["我慢しすぎて本音を言うのが遅れる", "変化を嫌って好機を逃すことがある", "心配性で先回りしすぎる"], "work": "経理・管理・サポートなど、蓄積が評価される仕事で信頼される。コツコツ型の副業や貯蓄の仕組みづくりも得意。", "love": "慎重で誠実。安心できる関係を時間をかけて育てる。尽くしすぎて自分が疲れないよう注意。", "money": "60タイプの中でも屈指の貯蓄力。小さく確実に増やす方法と相性が良い。", "roku": "蓄えたものは、春に芽吹く。", "good": [{"n": "樹始", "k": "甲子", "rel": "子の住人（六合）"}, {"n": "野盛", "k": "己巳", "rel": "巳の住人（三合）"}, {"n": "露穫", "k": "癸酉", "rel": "酉の住人（三合）"}], "clash": [{"n": "珠実", "k": "辛未", "rel": "未の住人（沖）"}]}, {"no": 3, "k": "丙寅", "n": "陽萌", "r": "ようほう", "el": "火", "yy": "陽", "img": "太陽", "br": "寅", "sea": "春", "epi": "早春の太陽の番人", "catch": "生まれたての勢いで場を照らす情熱家", "sum": "明るさと推進力。燃え続ける燃料を持つスターター。", "core": "太陽の明るさに、長生の「生まれたての勢い」が乗ったタイプ。木が火を生む構造で、学びや人との出会いがそのまま情熱の燃料になる。裏表がなく、熱量で周囲を動かす。", "str": ["発信力と人を巻き込む力", "裏表のなさ、明るさ", "アイデアを形にする推進力"], "weak": ["飽きっぽく、途中で熱が冷めやすい", "勢い任せの言動で失敗することがある", "燃え尽きやすい"], "work": "営業・発信・企画の立ち上げ役。新規事業やイベントなど、始める力が必要な場で輝く。", "love": "情熱的で直球。好き嫌いが顔に出る。自由を奪われると気持ちが冷めやすい。", "money": "稼ぐ力は強いが、勢いの支出も多い。宵越しの金を持たない傾向に注意。", "roku": "燃える日は、風向きを見て。", "good": [{"n": "花種", "k": "乙亥", "rel": "亥の住人（六合）"}, {"n": "剣昼", "k": "庚午", "rel": "午の住人（三合）"}, {"n": "樹守", "k": "甲戌", "rel": "戌の住人（三合）"}], "clash": [{"n": "海結", "k": "壬申", "rel": "申の住人（沖）"}]}, {"no": 4, "k": "丁卯", "n": "灯開", "r": "とうかい", "el": "火", "yy": "陰", "img": "灯火", "br": "卯", "sea": "春", "epi": "春の盛りの灯りの守り手", "catch": "静かに照らす、感受性の灯り", "sum": "人の心の機微を照らす、共感力の人。", "core": "芯のある木に灯る小さな炎のように、静かで温かい感受性が核。病の繊細さゆえに周囲の空気に影響されやすいが、その分、人の気持ちの変化を誰より早く察知できる。", "str": ["共感力と観察眼", "美的センス", "一対一で深い信頼を築く力"], "weak": ["気にしすぎて疲れてしまう", "決断に時間がかかる", "暗い環境に引っ張られやすい"], "work": "ケア・接客・デザイン・文章など、人の心に触れる仕事で力を出す。大人数より一対一の関係で真価を発揮する。", "love": "ロマンチストで一途。言葉の温度を大切にする。駆け引きは苦手で、誠実な相手と相性が良い。", "money": "大きく稼ぐより、心地よい暮らしのためにお金を使うタイプ。癒しのための衝動消費に注意。", "roku": "小さな灯りほど、消えないように。", "good": [{"n": "樹守", "k": "甲戌", "rel": "戌の住人（六合）"}, {"n": "花種", "k": "乙亥", "rel": "亥の住人（三合）"}, {"n": "珠実", "k": "辛未", "rel": "未の住人（三合）"}], "clash": [{"n": "露穫", "k": "癸酉", "rel": "酉の住人（沖）"}]}, {"no": 5, "k": "戊辰", "n": "岳躍", "r": "がくやく", "el": "土", "yy": "陽", "img": "山", "br": "辰", "sea": "春", "epi": "春の終わりの山の主", "catch": "水を蓄える山のような、懐の深い自立者", "sum": "どっしりした安定感と、内に秘めた野心。", "core": "山の安定感に、冠帯の「社会に出ていく意欲」が加わったタイプ。辰は水を蓄える土であり、外からは見えない懐の深さと、財や人を蓄える力を持つ。自立心が強く、自分の足で立つことにこだわる。", "str": ["信頼感と安定感", "面倒見の良さ", "長期戦に強い持久力"], "weak": ["頑固で融通が利きにくい", "何でも抱え込みすぎる", "変化への初動が重い"], "work": "管理職・調整役、不動産やインフラなど「基盤」を扱う仕事で要になれる。組織の土台を支える役割が向く。", "love": "不器用だが誠実で、安定志向。結婚向きの信頼感がある一方、気持ちの表現は不足しがち。", "money": "不動産・積立など、形に残る資産と相性が良い。蓄える力そのものは強い。", "roku": "山は動かずして、道になる。", "good": [{"n": "露穫", "k": "癸酉", "rel": "酉の住人（六合）"}, {"n": "海結", "k": "壬申", "rel": "申の住人（三合）"}, {"n": "樹始", "k": "甲子", "rel": "子の住人（三合）"}], "clash": [{"n": "樹守", "k": "甲戌", "rel": "戌の住人（沖）"}]}, {"no": 6, "k": "己巳", "n": "野盛", "r": "やせい", "el": "土", "yy": "陰", "img": "大地・畑", "br": "巳", "sea": "夏", "epi": "初夏の大地の耕し手", "catch": "陽の満ちた畑で、人を育てる実務家", "sum": "面倒見と段取り力。育てる力のピークにいる人。", "core": "温かい大地に太陽の恵みが満ちる組み合わせで、帝旺は「育てる力のピーク」。面倒見の良さと実務の段取り力を兼ね備え、人の成長を自分の喜びにできるタイプ。", "str": ["面倒見の良さと包容力", "実務の段取り力", "人を育てる力"], "weak": ["世話を焼きすぎて干渉になってしまう", "自分のことを後回しにする", "抱え込んで疲弊しやすい"], "work": "教育・医療福祉・チーム運営など、育成と実務の両方が要る現場で強い。", "love": "家庭的で尽くすタイプ。相手を育てるような関係になりやすい。甘えるのが下手な面がある。", "money": "人のために使うお金が多くなりがち。自分の分を先に取り分ける意識を持つと安定する。", "roku": "育てる前に、自分の畑も耕して。", "good": [{"n": "海結", "k": "壬申", "rel": "申の住人（六合）"}, {"n": "露穫", "k": "癸酉", "rel": "酉の住人（三合）"}, {"n": "花蓄", "k": "乙丑", "rel": "丑の住人（三合）"}], "clash": [{"n": "花種", "k": "乙亥", "rel": "亥の住人（沖）"}]}, {"no": 7, "k": "庚午", "n": "剣昼", "r": "けんちゅう", "el": "金", "yy": "陽", "img": "鉄・剣", "br": "午", "sea": "夏", "epi": "真夏の昼の剣の鍛冶", "catch": "真夏の炎に鍛えられる剣", "sum": "規律と試練の中で研がれる、ストイックな努力家。", "core": "剣が炎に鍛えられてこそ切れ味を持つように、規律や試練のある環境でこそ真価を発揮する。正官の「筋を通す」気質が核にあり、白黒をはっきりさせる潔さを持つ。沐浴の不安定さから、若い時期は荒さが出やすい。", "str": ["決断力と実行力", "筋を通す正義感", "修羅場での強さ"], "weak": ["言葉が鋭く、人を傷つけやすい", "融通が利かない", "オンとオフの切り替えが下手"], "work": "技術・専門職、規律ある組織で力を出す。鍛錬型のキャリア形成が向いている。", "love": "一途で誠実だが不器用。厳しさと優しさのギャップに惹かれる人が多い。", "money": "実力で稼ぐタイプ。無駄遣いは少ないが、道具や装備への投資は惜しまない。", "roku": "鍛える炎と、休む陰の両方を。", "good": [{"n": "珠実", "k": "辛未", "rel": "未の住人（六合）"}, {"n": "陽萌", "k": "丙寅", "rel": "寅の住人（三合）"}, {"n": "樹守", "k": "甲戌", "rel": "戌の住人（三合）"}], "clash": [{"n": "樹始", "k": "甲子", "rel": "子の住人（沖）"}]}, {"no": 8, "k": "辛未", "n": "珠実", "r": "しゅじつ", "el": "金", "yy": "陰", "img": "宝石", "br": "未", "sea": "夏", "epi": "夏の終わりの宝石の磨き手", "catch": "土の中で磨かれる、原石の宝石", "sum": "繊細な美意識と、静かな努力の人。", "core": "宝石の原石が土の中で時間をかけて磨かれるように、プレッシャー（七殺）と時間を経て磨かれるタイプ。衰の落ち着いた気質があり、前に出て競うより、静かな環境でこそ本来の輝きが出る。美意識と完成度へのこだわりが核。", "str": ["美的センスと完成度へのこだわり", "繊細な観察力", "静かな努力を続けられる"], "weak": ["傷つきやすく、気にしすぎる", "完璧主義で世に出すのが遅れる", "プレッシャーに弱い時期がある"], "work": "デザイン・工芸・編集・品質管理など「磨く」仕事で評価される。作品を世に出す仕事と相性が良い。", "love": "慎重で理想が高い。理解者にゆっくり心を開く。言葉の選び方に敏感。", "money": "美しいもの・良いものへの支出が増えがち。ただし質への投資は回収できるタイプ。", "roku": "原石のままでも、光は中にある。", "good": [{"n": "剣昼", "k": "庚午", "rel": "午の住人（六合）"}, {"n": "花種", "k": "乙亥", "rel": "亥の住人（三合）"}, {"n": "灯開", "k": "丁卯", "rel": "卯の住人（三合）"}], "clash": [{"n": "花蓄", "k": "乙丑", "rel": "丑の住人（沖）"}]}, {"no": 9, "k": "壬申", "n": "海結", "r": "かいけつ", "el": "水", "yy": "陽", "img": "大海", "br": "申", "sea": "秋", "epi": "初秋の大海の旅人", "catch": "金の源から湧く、大河の始まり", "sum": "知性と流れを持つ、スケールの大きな自由人。", "core": "申は水の長生＝大河の源。金の源から湧き出る水のように、知的好奇心と情報処理力に恵まれ、全体の流れを読む力を持つ。スケールの大きな構想を描ける一方、流れ続ける水らしく一箇所に留まるのが苦手。", "str": ["知的好奇心と情報処理力", "場を読む適応力", "大きな構想を描けるスケール感"], "weak": ["飽きて流れ去りやすい", "約束や締切にルーズになりがち", "考えが先行して手が止まる"], "work": "企画・IT・流通、旅や移動のある仕事。情報と人をつなぐ役割で強い。", "love": "自由を大切にし、束縛を嫌う。知的な会話ができる相手に惹かれる。", "money": "流動性が高く、入るのも出るのも大きい。仕組み化しないと手元に残りにくい。", "roku": "流れを読む人は、流れに溺れない。", "good": [{"n": "野盛", "k": "己巳", "rel": "巳の住人（六合）"}, {"n": "樹始", "k": "甲子", "rel": "子の住人（三合）"}, {"n": "岳躍", "k": "戊辰", "rel": "辰の住人（三合）"}], "clash": [{"n": "陽萌", "k": "丙寅", "rel": "寅の住人（沖）"}]}, {"no": 10, "k": "癸酉", "n": "露穫", "r": "ろかく", "el": "水", "yy": "陰", "img": "雨露", "br": "酉", "sea": "秋", "epi": "秋の盛りの雨露の届け手", "catch": "金から生まれる、澄んだ雨露", "sum": "静かに浸透する、鋭い観察者。", "core": "金属の表面に結ぶ澄んだ水滴のように、静かで正確な観察眼が核。病の繊細さは、情報の正確さへのこだわりと、場の細部を見逃さない注意力に変換されている。目立たずとも、隅々まで潤す力がある。", "str": ["鋭い観察力と分析力", "静かな献身", "情報の正確さへのこだわり"], "weak": ["神経質になりやすい", "自己表現が控えめで損をしがち", "考えすぎて好機を逃す"], "work": "分析・リサーチ・編集、医療や精密分野など、正確さが価値になる仕事で力を出す。", "love": "静かで深い愛情。相手をよく見ているが、気持ちを言葉にするのが遅い。", "money": "堅実で無駄がない。情報収集を活かした小さな投資と相性が良い。", "roku": "静かな水ほど、深く潤す。", "good": [{"n": "岳躍", "k": "戊辰", "rel": "辰の住人（六合）"}, {"n": "野盛", "k": "己巳", "rel": "巳の住人（三合）"}, {"n": "花蓄", "k": "乙丑", "rel": "丑の住人（三合）"}], "clash": [{"n": "灯開", "k": "丁卯", "rel": "卯の住人（沖）"}]}, {"no": 11, "k": "甲戌", "n": "樹守", "r": "じゅしゅ", "el": "木", "yy": "陽", "img": "大樹", "br": "戌", "sea": "秋", "epi": "秋の終わりの大樹の守り手", "catch": "実りの秋に根を守る、頼れる番人", "sum": "穏やかな守り手。蓄えたものを守り、人を育てる力。", "core": "秋の終わり、大樹が実を落として根を守る季節の人。偏財の現実的な感覚と、養の「育てる」気質が合わさり、人や財産を守り育てることに力を発揮する。戌は火の気を蔵する土で、内に傷官の情熱と表現欲も秘めている。", "str": ["守り育てる力", "現実的な金銭感覚", "面倒見の良さ"], "weak": ["心配性で抱え込みやすい", "変化を嫌う", "頑固な一面がある"], "work": "管理・保守・教育など、守り育てる役割で信頼される。資産管理や後進の育成でも力を発揮する。", "love": "安定志向で誠実。家庭的で、相手を守ろうとする気持ちが強い。気持ちの表現は控えめ。", "money": "偏財らしく運用や副収入の感覚がある一方、養の堅実さで守りも固い蓄財型。", "roku": "守ることも、立派な前進。", "good": [{"n": "灯開", "k": "丁卯", "rel": "卯の住人（六合）"}, {"n": "陽萌", "k": "丙寅", "rel": "寅の住人（三合）"}, {"n": "剣昼", "k": "庚午", "rel": "午の住人（三合）"}], "clash": [{"n": "岳躍", "k": "戊辰", "rel": "辰の住人（沖）"}]}, {"no": 12, "k": "乙亥", "n": "花種", "r": "かしゅ", "el": "木", "yy": "陰", "img": "草花", "br": "亥", "sea": "冬", "epi": "初冬の草花の織り手", "catch": "種に水を含む、静かな準備の人", "sum": "静かに力を蓄える、内省と準備の人。", "core": "初冬、種が水を含んで春を待つ姿。正印の学びと吸収、十二運「死」の静けさが合わさり、外向きの活動よりも内面の充実で力をつけるタイプ。しなやかな草花らしく、静かな環境でこそ伸びる。内に劫財の芯の強さも持ち、静かだが決めるところは決める。", "str": ["吸収力と想像力", "静かな集中力", "人の痛みが分かる優しさ"], "weak": ["内にこもりやすい", "決断を先延ばしにしがち", "周囲の空気に影響されやすい"], "work": "研究・創作・カウンセリングなど、静かな集中が活きる仕事。一人の時間があると質が上がる。", "love": "ロマンチストで一途。心の距離が近い関係を求める。相手に合わせすぎないよう注意。", "money": "大きく稼ぐより、知識への投資が後で効くタイプ。衝動買いより計画型が合う。", "roku": "種の時間は、無駄じゃない。", "good": [{"n": "陽萌", "k": "丙寅", "rel": "寅の住人（六合）"}, {"n": "灯開", "k": "丁卯", "rel": "卯の住人（三合）"}, {"n": "珠実", "k": "辛未", "rel": "未の住人（三合）"}], "clash": [{"n": "野盛", "k": "己巳", "rel": "巳の住人（沖）"}]}, {"no": 13, "k": "丙子", "n": "陽始", "r": "ようし", "el": "火", "yy": "陽", "img": "太陽", "br": "子", "sea": "冬", "epi": "真冬の夜の太陽の番人", "catch": "夜の水面に映る、規律ある太陽", "sum": "明るさの中に、節度と責任感を持つ人。", "core": "真冬の夜の水面に映る太陽。正官の規律が太陽の奔放さを整え、明るさと責任感を両立させる。胎は「生まれる前の可能性」で、内に大きな計画や夢を宿しているタイプ。", "str": ["責任感と統率力", "明るさと節度の両立", "計画を立てる力"], "weak": ["プレッシャーに弱い面がある", "本音を抑えがち", "理想と現実の差に悩みやすい"], "work": "管理職・公的な役割・教育など、信頼が物を言う場で強い。", "love": "誠実で真面目。筋の通った関係を好み、相手にも誠実さを求める。", "money": "計画的で堅実。信用を大切にするため、危ない橋は渡らない。", "roku": "夜が深いほど、朝日はありがたい。", "good": [{"n": "花蓄", "k": "乙丑", "rel": "丑の住人（六合）"}, {"n": "海結", "k": "壬申", "rel": "申の住人（三合）"}, {"n": "岳躍", "k": "戊辰", "rel": "辰の住人（三合）"}], "clash": [{"n": "剣昼", "k": "庚午", "rel": "午の住人（沖）"}]}, {"no": 14, "k": "丁丑", "n": "灯蓄", "r": "とうちく", "el": "火", "yy": "陰", "img": "灯火", "br": "丑", "sea": "冬", "epi": "冬の終わりの灯りの守り手", "catch": "冬の蔵に灯る、小さく確かな灯り", "sum": "穏やかで温かい、蓄える力のある癒し手。", "core": "冬の蔵の中で静かに灯る灯火。食神の穏やかさと、墓の「蓄える」力が合わさり、暮らしを豊かに整える実務感覚と温かさを持つ。内に七殺の緊張もあり、穏やかさの裏側は頑張り屋で真面目。", "str": ["穏やかさと温かさ", "暮らしを整える実務力", "コツコツ蓄える力"], "weak": ["自分のことは後回しにしがち", "心配性", "変化への腰が重い"], "work": "食・暮らし・サポート系の仕事や、事務・管理など蓄積が活きる仕事で信頼される。", "love": "家庭的で献身的。穏やかな日常を一緒に作れる相手と相性が良い。", "money": "食神の穏やかな稼ぎと、墓の蓄積力。生活密着型の収入と堅実な貯蓄が合う。", "roku": "小さな灯りは、蔵いっぱいを温める。", "good": [{"n": "樹始", "k": "甲子", "rel": "子の住人（六合）"}, {"n": "野盛", "k": "己巳", "rel": "巳の住人（三合）"}, {"n": "露穫", "k": "癸酉", "rel": "酉の住人（三合）"}], "clash": [{"n": "珠実", "k": "辛未", "rel": "未の住人（沖）"}]}, {"no": 15, "k": "戊寅", "n": "岳萌", "r": "がくほう", "el": "土", "yy": "陽", "img": "山", "br": "寅", "sea": "春", "epi": "早春の山の主", "catch": "早春の厳しさに挑む、成長する山", "sum": "プレッシャーを成長に変える、開拓者気質の人。", "core": "早春の山に、新芽が厳しさへ挑む姿。七殺の外圧や厳しさが山を甘やかさず、大きく育てる。長生の伸びやかさがあり、試練のある環境でこそ成長するタイプ。内に比肩の自立心も強い。", "str": ["打たれ強さ", "開拓精神", "責任感の強さ"], "weak": ["頑固で人の助けを借りたがらない", "プレッシャーを溜め込む", "融通が利きにくい"], "work": "新規開拓・現場のリーダー、不動産やインフラなど体を張る場で強い。", "love": "不器用だが頼りがいがある。相手を守る意識が強い。", "money": "実力と信用で稼ぐタイプ。リスクを取っても回収しようとする執念がある。", "roku": "厳しい斜面ほど、根は深くなる。", "good": [{"n": "花種", "k": "乙亥", "rel": "亥の住人（六合）"}, {"n": "剣昼", "k": "庚午", "rel": "午の住人（三合）"}, {"n": "樹守", "k": "甲戌", "rel": "戌の住人（三合）"}], "clash": [{"n": "海結", "k": "壬申", "rel": "申の住人（沖）"}]}, {"no": 16, "k": "己卯", "n": "野開", "r": "やかい", "el": "土", "yy": "陰", "img": "大地・畑", "br": "卯", "sea": "春", "epi": "春の盛りの大地の耕し手", "catch": "春風に耕される、しなやかな畑", "sum": "人の成長を支える、柔らかな支援者。", "core": "春の畑は、芽吹く草花（七殺）に耕されてこそ豊かになる。外からの刺激や人の期待が、この人を育てる原動力。病の繊細さは、人の痛みや場の空気を読み取る感性として働き、支援者としての資質になる。", "str": ["人を育てる感性", "柔軟な対応力", "場の空気を読む力"], "weak": ["人の期待に応えすぎて疲れやすい", "自分軸が揺らぎやすい", "断るのが苦手"], "work": "教育・福祉・人事・サポートなど、人を支える仕事。チームの潤滑油になれる。", "love": "優しく尽くすタイプ。相手に合わせがちなので、自分の希望も伝えることが鍵。", "money": "人のために使うお金が多くなりがち。自動で貯まる仕組みを作ると合う。", "roku": "耕されることも、育つこと。", "good": [{"n": "樹守", "k": "甲戌", "rel": "戌の住人（六合）"}, {"n": "花種", "k": "乙亥", "rel": "亥の住人（三合）"}, {"n": "珠実", "k": "辛未", "rel": "未の住人（三合）"}], "clash": [{"n": "露穫", "k": "癸酉", "rel": "酉の住人（沖）"}]}, {"no": 17, "k": "庚辰", "n": "剣躍", "r": "けんやく", "el": "金", "yy": "陽", "img": "鉄・剣", "br": "辰", "sea": "春", "epi": "春の終わりの剣の鍛冶", "catch": "水を蓄えた土に眠る、磨かれ待ちの剣", "sum": "内に技術と財産を蓄える、堅実な職人肌。", "core": "辰は水を蓄える湿った土。その土に生まれる金は、掘り出され、磨かれるのを待つ原石。偏印の独自の学びと養の育成力が合わさり、コツコツと技術を蓄える職人タイプ。内に傷官の表現欲も秘めている。", "str": ["技術の蓄積力", "堅実な金銭感覚", "独自の工夫力"], "weak": ["頑固で表に出たがらない", "蓄えすぎて動けなくなることがある", "口が重い"], "work": "技術職・職人・研究開発など、蓄積が物を言う仕事で力を出す。", "love": "不器用だが誠実で安定志向。時間をかけて信頼を築くタイプ。", "money": "正財の堅実さがあり、蓄財力が高い。無駄遣いを嫌う。", "roku": "原石は、眠る時間も仕事のうち。", "good": [{"n": "露穫", "k": "癸酉", "rel": "酉の住人（六合）"}, {"n": "海結", "k": "壬申", "rel": "申の住人（三合）"}, {"n": "樹始", "k": "甲子", "rel": "子の住人（三合）"}], "clash": [{"n": "樹守", "k": "甲戌", "rel": "戌の住人（沖）"}]}, {"no": 18, "k": "辛巳", "n": "珠盛", "r": "しゅせい", "el": "金", "yy": "陰", "img": "宝石", "br": "巳", "sea": "夏", "epi": "初夏の宝石の磨き手", "catch": "初夏の炎に磨かれる、凛とした宝石", "sum": "品格と美意識。鍛えられて輝くタイプ。", "core": "宝石は炎にあぶられてこそ曇りが取れる。正官の品格と規律が辛の美意識と合わさり、凛とした完成度を求める人。十二運「死」の静けさがあり、内面の世界を深く持ち、表には出さない思慮がある。", "str": ["美意識と完成度へのこだわり", "品格と礼儀", "静かな集中力"], "weak": ["完璧主義で自分に厳しい", "神経質になりやすい", "本音を見せたがらない"], "work": "デザイン・美容・品質管理など、完成度が問われる仕事で輝く。", "love": "理想が高く、品のある相手に惹かれる。距離感を大切にする。", "money": "質の良いものに投資するタイプ。見栄より本物志向。", "roku": "磨かれる痛みは、輝きの途中。", "good": [{"n": "海結", "k": "壬申", "rel": "申の住人（六合）"}, {"n": "露穫", "k": "癸酉", "rel": "酉の住人（三合）"}, {"n": "花蓄", "k": "乙丑", "rel": "丑の住人（三合）"}], "clash": [{"n": "花種", "k": "乙亥", "rel": "亥の住人（沖）"}]}, {"no": 19, "k": "壬午", "n": "海昼", "r": "かいちゅう", "el": "水", "yy": "陽", "img": "大海", "br": "午", "sea": "夏", "epi": "真夏の昼の大海の旅人", "catch": "真夏の海に映る太陽、稼ぐ力の自由人", "sum": "活動的で経済感覚のある、行動派の自由人。", "core": "真夏の太陽を映して輝く大海。正財の確かな経済感覚と正官の節度が、壬の自由さに「稼ぐ力」と「信用」を与える。胎は可能性の芽で、新しい企てを次々に宿すタイプ。", "str": ["経済感覚と行動力", "社交性", "信用を築く力"], "weak": ["忙しさで息切れしやすい", "広く浅くなりがち", "お金の出入りが激しい"], "work": "営業・流通・起業など、動いて稼ぐ仕事で強い。海や旅に関わる場も合う。", "love": "明るく社交的。経済観念の合う相手と安定した関係を築ける。", "money": "正財型の堅実な稼ぎ。活動量に比例して収入が伸びるタイプ。", "roku": "大海も、昼はまぶしく照らされる。", "good": [{"n": "珠実", "k": "辛未", "rel": "未の住人（六合）"}, {"n": "陽萌", "k": "丙寅", "rel": "寅の住人（三合）"}, {"n": "樹守", "k": "甲戌", "rel": "戌の住人（三合）"}], "clash": [{"n": "樹始", "k": "甲子", "rel": "子の住人（沖）"}]}, {"no": 20, "k": "癸未", "n": "露実", "r": "ろじつ", "el": "水", "yy": "陰", "img": "雨露", "br": "未", "sea": "夏", "epi": "夏の終わりの雨露の届け手", "catch": "夏の土に染み込む、静かな雨", "sum": "静かに染み込む浸透力と、蓄える力のある人。", "core": "夏の乾いた土に染み込む雨。七殺の圧が雨を地中深く押し込み、墓の蓄積力と合わさって、静かに確実に力を貯めていくタイプ。内に食神の穏やかさもあり、表向きは柔らかく穏やか。", "str": ["浸透力と継続力", "蓄える力", "穏やかさ"], "weak": ["我慢を溜め込みやすい", "自己主張が弱い", "動き出しが遅い"], "work": "研究・介護・農業・裏方の専門職など、継続が評価される仕事で力を出す。", "love": "献身的で安定志向。静かな日常を大切にするタイプ。", "money": "偏財の機会を掴む感覚と、墓の蓄積力。コツコツ型の資産形成が合う。", "roku": "染み込む雨は、土の奥まで届く。", "good": [{"n": "剣昼", "k": "庚午", "rel": "午の住人（六合）"}, {"n": "花種", "k": "乙亥", "rel": "亥の住人（三合）"}, {"n": "灯開", "k": "丁卯", "rel": "卯の住人（三合）"}], "clash": [{"n": "花蓄", "k": "乙丑", "rel": "丑の住人（沖）"}]}, {"no": 21, "k": "甲申", "n": "樹結", "r": "じゅけつ", "el": "木", "yy": "陽", "img": "大樹", "br": "申", "sea": "秋", "epi": "初秋の大樹の守り手", "catch": "初秋の試練に鍛えられる大樹", "sum": "厳しい環境でこそ伸びる、芯の強い実力派。", "core": "初秋、金の風が吹く頃の大樹。七殺の厳しい風が枝を揺らし、絶には「一度リセットされる」気配もあるが、大樹は切られても根から芽吹く。試練を成長の材料に変える再生力が核にある。内に偏印の学びと偏財の現実感覚も持つ。", "str": ["再生力と粘り強さ", "現実的な実務感覚", "厳しさへの耐性"], "weak": ["プレッシャーで硬くなりやすい", "人を頼るのが苦手", "頑固な一面がある"], "work": "厳しい現場・専門職、再建や立て直しの役割で強い。", "love": "不器用だが真剣。試練を一緒に越える相手と関係が深まる。", "money": "偏財の感覚があり、実力で稼ぐタイプ。無駄を嫌う。", "roku": "揺れる枝ほど、根は太る。", "good": [{"n": "野盛", "k": "己巳", "rel": "巳の住人（六合）"}, {"n": "樹始", "k": "甲子", "rel": "子の住人（三合）"}, {"n": "岳躍", "k": "戊辰", "rel": "辰の住人（三合）"}], "clash": [{"n": "陽萌", "k": "丙寅", "rel": "寅の住人（沖）"}]}, {"no": 22, "k": "乙酉", "n": "花穫", "r": "かかく", "el": "木", "yy": "陰", "img": "草花", "br": "酉", "sea": "秋", "epi": "秋の盛りの草花の織り手", "catch": "秋の刃に磨かれる、繊細な実り", "sum": "緊張感の中で実を結ぶ、繊細で芯のある人。", "core": "秋の盛り、金の刃（七殺）の下で実を結ぶ草花。絶の緊張感があり、常に瀬戸際に立つような繊細さが、独特の集中力と完成度を生む。草花のしなやかさと、実を結ぶ芯の強さが同居する。", "str": ["集中力と完成度", "危機感が生む推進力", "しなやかな強さ"], "weak": ["緊張が続きやすい", "神経質になりやすい", "自分を追い込みがち"], "work": "締切や品質が厳しい仕事、美容・工芸など繊細さが価値になる場で力を出す。", "love": "一途で真剣。相手に誠実さと清潔感を求める。", "money": "実力で確実に得るタイプ。無駄遣いは少ない。", "roku": "実る前のざわめきも、秋の味。", "good": [{"n": "岳躍", "k": "戊辰", "rel": "辰の住人（六合）"}, {"n": "野盛", "k": "己巳", "rel": "巳の住人（三合）"}, {"n": "花蓄", "k": "乙丑", "rel": "丑の住人（三合）"}], "clash": [{"n": "灯開", "k": "丁卯", "rel": "卯の住人（沖）"}]}, {"no": 23, "k": "丙戌", "n": "陽守", "r": "ようしゅ", "el": "火", "yy": "陽", "img": "太陽", "br": "戌", "sea": "秋", "epi": "秋の終わりの太陽の番人", "catch": "秋の夕日に実る、温かい太陽", "sum": "穏やかな表現力と、守る力を持つ人。", "core": "秋の終わりの夕日のような太陽。食神の穏やかな表現力と、墓の蓄積力が合わさり、楽しみや実りを蓄えて人に分け与えるタイプ。内に正財の堅実さもあり、楽しさと実務のバランスが取れている。", "str": ["表現力と温かさ", "蓄える力", "堅実さ"], "weak": ["楽しさ優先で後回しにしがち", "抱え込みやすい", "燃え尽きに注意"], "work": "食・エンタメ・教育など、人を楽しませる仕事。蓄積型の事業も合う。", "love": "温かく楽しい関係を作る。家庭的で安定志向。", "money": "正財の堅実な稼ぎと、蓄える力。楽しみへの支出も上手なタイプ。", "roku": "夕日の温かさも、太陽の仕事。", "good": [{"n": "灯開", "k": "丁卯", "rel": "卯の住人（六合）"}, {"n": "陽萌", "k": "丙寅", "rel": "寅の住人（三合）"}, {"n": "剣昼", "k": "庚午", "rel": "午の住人（三合）"}], "clash": [{"n": "岳躍", "k": "戊辰", "rel": "辰の住人（沖）"}]}, {"no": 24, "k": "丁亥", "n": "灯種", "r": "とうしゅ", "el": "火", "yy": "陰", "img": "灯火", "br": "亥", "sea": "冬", "epi": "初冬の灯りの守り手", "catch": "初冬の水辺に灯る、静かな灯り", "sum": "静かな知性と責任感。内に可能性を宿す人。", "core": "初冬の水辺に灯る小さな灯り。正官の責任感が灯りに「消えてはいけない」という使命感を与え、正印の学びが燃料になる。胎は可能性の芽で、静かな環境で思索を深めるタイプ。", "str": ["責任感", "学ぶ力", "静かな思索力"], "weak": ["心配性", "プレッシャーを抱え込みやすい", "行動が慎重すぎる"], "work": "研究・教育・事務・専門職など、正確さと信頼が要る仕事で力を出す。", "love": "誠実で真面目。静かに深まっていく関係を好む。", "money": "堅実で計画的。知識への投資が実を結ぶタイプ。", "roku": "小さな灯りほど、大事に運ぶ。", "good": [{"n": "陽萌", "k": "丙寅", "rel": "寅の住人（六合）"}, {"n": "灯開", "k": "丁卯", "rel": "卯の住人（三合）"}, {"n": "珠実", "k": "辛未", "rel": "未の住人（三合）"}], "clash": [{"n": "野盛", "k": "己巳", "rel": "巳の住人（沖）"}]}, {"no": 25, "k": "戊子", "n": "岳始", "r": "がくし", "el": "土", "yy": "陽", "img": "山", "br": "子", "sea": "冬", "epi": "真冬の夜の山の主", "catch": "真冬の水を蓄える、静かな山", "sum": "静かに財と力を蓄える、堅実な実務家。", "core": "真冬の夜、水を静かに蓄える山。正財の堅実な経済感覚が山の安定感と結びつき、目立たず確実に蓄える力になる。胎は可能性の芽で、内に次の計画を温めている。", "str": ["蓄財力", "安定感", "計画性"], "weak": ["動きが慎重すぎる", "頑固な一面がある", "本音を表に出さない"], "work": "財務・管理・不動産など、蓄積と管理の仕事で信頼される。", "love": "誠実で安定志向。経済観念の合う相手と長く続く関係を築く。", "money": "正財の堅実さそのもの。小さく確実に増やすのが得意。", "roku": "静かな山ほど、深く蓄える。", "good": [{"n": "花蓄", "k": "乙丑", "rel": "丑の住人（六合）"}, {"n": "海結", "k": "壬申", "rel": "申の住人（三合）"}, {"n": "岳躍", "k": "戊辰", "rel": "辰の住人（三合）"}], "clash": [{"n": "剣昼", "k": "庚午", "rel": "午の住人（沖）"}]}, {"no": 26, "k": "己丑", "n": "野蓄", "r": "やちく", "el": "土", "yy": "陰", "img": "大地・畑", "br": "丑", "sea": "冬", "epi": "冬の終わりの大地の耕し手", "catch": "冬の大地に根を張る、粘りの実務家", "sum": "地道さと粘り強さ。蓄積のスペシャリスト。", "core": "冬の終わりの畑のように、寒さの中で静かに養分を蓄える大地。比肩の自立心と墓の蓄積力が合わさり、自分のペースで確実に積み上げていく。内に偏財の現実感覚と食神の穏やかさも持ち合わせる。", "str": ["粘り強さ", "蓄積力", "自立心"], "weak": ["頑固で変化が苦手", "抱え込みやすい", "ペースがゆっくり"], "work": "農業・経理・管理・製造など、蓄積が評価される仕事で力を出す。", "love": "誠実で安定志向。時間をかけて信頼を築くタイプ。", "money": "蓄える力は60タイプの中でも屈指。コツコツ型の資産形成が合う。", "roku": "大地は急がない。でも、裏切らない。", "good": [{"n": "樹始", "k": "甲子", "rel": "子の住人（六合）"}, {"n": "野盛", "k": "己巳", "rel": "巳の住人（三合）"}, {"n": "露穫", "k": "癸酉", "rel": "酉の住人（三合）"}], "clash": [{"n": "珠実", "k": "辛未", "rel": "未の住人（沖）"}]}, {"no": 27, "k": "庚寅", "n": "剣萌", "r": "けんほう", "el": "金", "yy": "陽", "img": "鉄・剣", "br": "寅", "sea": "春", "epi": "早春の剣の鍛冶", "catch": "早春の風に挑む、若い剣", "sum": "挑戦と成長のエネルギーを持つ、開拓型の剣士。", "core": "早春の風の中に立つ若い剣。偏財の機会と七殺の圧が、剣を研ぐ砥石になる。絶の緊張感は「ここから始まる」再出発のエネルギーでもあり、挑戦の多い環境でこそ研がれていく。偏印の独自の学びも燃料になる。", "str": ["挑戦心", "再生力", "独自の学びの速さ"], "weak": ["荒さが出やすい", "継続が苦手な面がある", "人と衝突しやすい"], "work": "新規事業・営業、スポーツや現場系など、挑戦の多い場で強い。", "love": "直球で情熱的。刺激のある関係に惹かれる。", "money": "偏財らしく機会を掴む力がある。お金の出入りは激しめ。", "roku": "若い剣は、挑むほど研がれる。", "good": [{"n": "花種", "k": "乙亥", "rel": "亥の住人（六合）"}, {"n": "剣昼", "k": "庚午", "rel": "午の住人（三合）"}, {"n": "樹守", "k": "甲戌", "rel": "戌の住人（三合）"}], "clash": [{"n": "海結", "k": "壬申", "rel": "申の住人（沖）"}]}, {"no": 28, "k": "辛卯", "n": "珠開", "r": "しゅかい", "el": "金", "yy": "陰", "img": "宝石", "br": "卯", "sea": "春", "epi": "春の盛りの宝石の磨き手", "catch": "春の扉を開く、揺れる宝石", "sum": "繊細な美意識と、確かな現実感覚を持つ人。", "core": "春の盛り、木の扉の前で揺れる宝石。偏財の現実感覚が美意識に「活かす・届ける」という視点を与える。絶の緊張感があり環境の変化に敏感だが、その繊細さが独特のセンスと観察力になる。", "str": ["センスと美意識", "現実感覚", "繊細な観察力"], "weak": ["環境に左右されやすい", "神経質になりやすい", "決断に迷いやすい"], "work": "デザイン・販売・接客など、センスと現実感覚の両方が活きる仕事で力を出す。", "love": "ロマンチックで繊細。雰囲気と心地よさを大切にする。", "money": "偏財の感覚で機会を掴む。センスを収入に変えられるタイプ。", "roku": "揺れる光も、宝石の表情。", "good": [{"n": "樹守", "k": "甲戌", "rel": "戌の住人（六合）"}, {"n": "花種", "k": "乙亥", "rel": "亥の住人（三合）"}, {"n": "珠実", "k": "辛未", "rel": "未の住人（三合）"}], "clash": [{"n": "露穫", "k": "癸酉", "rel": "酉の住人（沖）"}]}, {"no": 29, "k": "壬辰", "n": "海躍", "r": "かいやく", "el": "水", "yy": "陽", "img": "大海", "br": "辰", "sea": "春", "epi": "春の終わりの大海の旅人", "catch": "堰を越えて流れ出す、大河の力", "sum": "蓄えた力を一気に放つ、ダイナミックな人。", "core": "辰は水を蓄える土。その堰を越えて流れ出す大河のように、七殺の圧と墓の蓄積が、壬に「溜めてから一気に放つ」ダイナミズムを与える。内に傷官の表現力と劫財の独立心も強く、表に出るときの迫力が大きい。", "str": ["蓄積力と爆発力", "表現力", "独立心"], "weak": ["溜め込みすぎて一気に爆発しやすい", "気分の波がある", "約束にルーズな面がある"], "work": "企画・表現・起業など、波のある仕事や大きなプロジェクトに向く。", "love": "情熱的で自由。束縛を嫌い、対等な関係を求める。", "money": "お金の出入りが大きい。仕組み化すると安定するタイプ。", "roku": "堰を越える流れは、誰にも止められない。", "good": [{"n": "露穫", "k": "癸酉", "rel": "酉の住人（六合）"}, {"n": "海結", "k": "壬申", "rel": "申の住人（三合）"}, {"n": "樹始", "k": "甲子", "rel": "子の住人（三合）"}], "clash": [{"n": "樹守", "k": "甲戌", "rel": "戌の住人（沖）"}]}, {"no": 30, "k": "癸巳", "n": "露盛", "r": "ろせい", "el": "水", "yy": "陰", "img": "雨露", "br": "巳", "sea": "夏", "epi": "初夏の雨露の届け手", "catch": "初夏の炎に蒸発しない、賢い雨", "sum": "知恵と節度で身を守る、しなやかな実務家。", "core": "初夏の強い日差しの下に降る雨。正財の堅実さと正官の節度が、癸の繊細さに「賢く身を守る」知恵を与える。胎は可能性の芽で、静かに次の手を温めている。正印の学びも支えになる。", "str": ["賢さと節度", "堅実な金銭感覚", "学ぶ力"], "weak": ["慎重すぎて好機を逃すことがある", "心配性", "本音を隠しがち"], "work": "事務・財務・医療や専門職など、正確さと信頼が要る仕事で力を出す。", "love": "誠実で安定志向。信頼できる相手と静かに深まっていく。", "money": "正財型の堅実な稼ぎと貯蓄。無駄遣いが少ないタイプ。", "roku": "賢い雨は、降る場所を選ぶ。", "good": [{"n": "海結", "k": "壬申", "rel": "申の住人（六合）"}, {"n": "露穫", "k": "癸酉", "rel": "酉の住人（三合）"}, {"n": "花蓄", "k": "乙丑", "rel": "丑の住人（三合）"}], "clash": [{"n": "花種", "k": "乙亥", "rel": "亥の住人（沖）"}]}, {"no": 31, "k": "甲午", "n": "樹昼", "r": "じゅちゅう", "el": "木", "yy": "陽", "img": "大樹", "br": "午", "sea": "夏", "epi": "真夏の昼の大樹の守り手", "catch": "真夏の陽に挑む、表現する大樹", "sum": "表現力と行動力。真っ向勝負の情熱家。", "core": "真夏の強い日差しの下で伸びる大樹。傷官の表現力と反骨心が、甲のまっすぐさに「自分の言葉で立つ」強さを与える。十二運「死」の静けさもあり、熱さの内側に一歩引いて見る冷静さを持つ。正財の現実感覚が足元を支える。", "str": ["表現力と発信力", "行動力", "現実感覚"], "weak": ["言葉が強くなりやすい", "権威に反発しがち", "燃え尽きに注意"], "work": "発信・営業・クリエイティブなど、表現が力になる仕事で強い。", "love": "情熱的で直球。対等で刺激のある関係を好む。", "money": "正財の堅実さと、表現で稼ぐ力。活動量が収入に直結するタイプ。", "roku": "陽に挑む枝は、影も作れる。", "good": [{"n": "珠実", "k": "辛未", "rel": "未の住人（六合）"}, {"n": "陽萌", "k": "丙寅", "rel": "寅の住人（三合）"}, {"n": "樹守", "k": "甲戌", "rel": "戌の住人（三合）"}], "clash": [{"n": "樹始", "k": "甲子", "rel": "子の住人（沖）"}]}, {"no": 32, "k": "乙未", "n": "花実", "r": "かじつ", "el": "木", "yy": "陰", "img": "草花", "br": "未", "sea": "夏", "epi": "夏の終わりの草花の織り手", "catch": "夏の終わりに実を結ぶ、暮らしの名手", "sum": "実務力と温かさ。実を結ぶ暮らし上手。", "core": "夏の終わり、土の恵みを受けて実を結ぶ草花。偏財の現実感覚と食神の穏やかさ、養の育成力が合わさり、暮らしと仕事の両方を実らせる名手。内に比肩の芯もあり、柔らかいが自分の軸はしっかり持っている。", "str": ["実務力", "人を育てる力", "確かな金銭感覚"], "weak": ["世話を焼きすぎる", "自分のことが後回しになりがち", "心配性"], "work": "食・暮らし・教育・販売など、実務と温かさが活きる仕事で力を出す。", "love": "家庭的で温かい。日常を一緒に育てる関係を好む。", "money": "偏財の感覚と堅実さ。生活密着型の収入が安定するタイプ。", "roku": "実は、静かに結ばれる。", "good": [{"n": "剣昼", "k": "庚午", "rel": "午の住人（六合）"}, {"n": "花種", "k": "乙亥", "rel": "亥の住人（三合）"}, {"n": "灯開", "k": "丁卯", "rel": "卯の住人（三合）"}], "clash": [{"n": "花蓄", "k": "乙丑", "rel": "丑の住人（沖）"}]}, {"no": 33, "k": "丙申", "n": "陽結", "r": "ようけつ", "el": "火", "yy": "陽", "img": "太陽", "br": "申", "sea": "秋", "epi": "初秋の太陽の番人", "catch": "初秋の風を読む、賢い太陽", "sum": "知恵と商才。流れを読む実務派の太陽。", "core": "初秋、金の風が吹き始める頃の太陽。偏財の商才と七殺の緊張感が、丙の明るさに「流れを読む賢さ」を与える。病の繊細さは、市場の空気や人の心の変化を読む感度として働く。内に食神の楽しむ力も持つ。", "str": ["商才と流れを読む力", "社交性", "繊細な感度"], "weak": ["気分の波がある", "飽きやすい", "神経質な面がある"], "work": "営業・流通・金融・発信など、流れと人が動く仕事で強い。", "love": "明るく楽しい関係を作る。知的な刺激も求める。", "money": "偏財らしく機会を掴む力がある。流れを読む感覚が武器になる。", "roku": "風を読む太陽は、沈まない。", "good": [{"n": "野盛", "k": "己巳", "rel": "巳の住人（六合）"}, {"n": "樹始", "k": "甲子", "rel": "子の住人（三合）"}, {"n": "岳躍", "k": "戊辰", "rel": "辰の住人（三合）"}], "clash": [{"n": "陽萌", "k": "丙寅", "rel": "寅の住人（沖）"}]}, {"no": 34, "k": "丁酉", "n": "灯穫", "r": "とうかく", "el": "火", "yy": "陰", "img": "灯火", "br": "酉", "sea": "秋", "epi": "秋の盛りの灯りの守り手", "catch": "秋の実りを照らす、確かな灯り", "sum": "堅実で正確。実りを生む職人肌の灯り。", "core": "秋の盛り、収穫の蔵を照らす灯り。偏財の確かな経済感覚と、酉の金の正確さが、丁の灯りに「実務の明るさ」を与える。長生の伸びやかさもあり、コツコツ続けるほど実りが増えていくタイプ。", "str": ["正確さと堅実さ", "経済感覚", "継続力"], "weak": ["細部にこだわりすぎる", "心配性", "表現が控えめ"], "work": "経理・品質管理・工芸・編集など、正確さが価値になる仕事で力を出す。", "love": "誠実で安定志向。信頼を積み重ねる関係を好む。", "money": "偏財の確かさがあり、蓄財力が高い。無駄が少ないタイプ。", "roku": "灯りは、実りの蔵でこそ光る。", "good": [{"n": "岳躍", "k": "戊辰", "rel": "辰の住人（六合）"}, {"n": "野盛", "k": "己巳", "rel": "巳の住人（三合）"}, {"n": "花蓄", "k": "乙丑", "rel": "丑の住人（三合）"}], "clash": [{"n": "灯開", "k": "丁卯", "rel": "卯の住人（沖）"}]}, {"no": 35, "k": "戊戌", "n": "岳守", "r": "がくしゅ", "el": "土", "yy": "陽", "img": "山", "br": "戌", "sea": "秋", "epi": "秋の終わりの山の主", "catch": "秋の山に蔵を守る、頑固な番人", "sum": "守りの強さと蓄積力。信頼の置ける番人。", "core": "秋の終わり、蔵を守る山。比肩の自立心と墓の蓄積力が合わさり、自分の領域をしっかり守る番人タイプ。内に傷官の表現欲と正印の学びもあり、守るだけではなく、伝える力と知恵も持ち合わせる。", "str": ["守る力と蓄積力", "自立心", "信頼感"], "weak": ["頑固で融通が利きにくい", "抱え込みやすい", "変化への初動が重い"], "work": "管理・保守・不動産・教育など、守りと蓄積の仕事で力を出す。", "love": "誠実で安定志向。家族を守る意識が強い。", "money": "蓄える力は屈指。形に残る資産と相性が良い。", "roku": "守る山には、春に芽吹く蔵がある。", "good": [{"n": "灯開", "k": "丁卯", "rel": "卯の住人（六合）"}, {"n": "陽萌", "k": "丙寅", "rel": "寅の住人（三合）"}, {"n": "剣昼", "k": "庚午", "rel": "午の住人（三合）"}], "clash": [{"n": "岳躍", "k": "戊辰", "rel": "辰の住人（沖）"}]}, {"no": 36, "k": "己亥", "n": "野種", "r": "やしゅ", "el": "土", "yy": "陰", "img": "大地・畑", "br": "亥", "sea": "冬", "epi": "初冬の大地の耕し手", "catch": "初冬の水を含む、静かな畑", "sum": "静かな堅実さ。可能性を宿す大地。", "core": "初冬、水を含んで種を待つ畑。正財の堅実さと正官の誠実さが、己の大地に「信用される実務力」を与える。胎は可能性の芽で、静かな環境で計画を温めていくタイプ。", "str": ["堅実さと誠実さ", "計画性", "静かな集中力"], "weak": ["慎重すぎることがある", "自己主張が弱い", "心配性"], "work": "事務・財務・農業・公的な仕事など、信頼が要る仕事で力を出す。", "love": "誠実で安定志向。穏やかな関係を時間をかけて築く。", "money": "正財型の堅実な稼ぎと貯蓄が合うタイプ。", "roku": "種を待つ畑は、焦らない。", "good": [{"n": "陽萌", "k": "丙寅", "rel": "寅の住人（六合）"}, {"n": "灯開", "k": "丁卯", "rel": "卯の住人（三合）"}, {"n": "珠実", "k": "辛未", "rel": "未の住人（三合）"}], "clash": [{"n": "野盛", "k": "己巳", "rel": "巳の住人（沖）"}]}, {"no": 37, "k": "庚子", "n": "剣始", "r": "けんし", "el": "金", "yy": "陽", "img": "鉄・剣", "br": "子", "sea": "冬", "epi": "真冬の夜の剣の鍛冶", "catch": "真冬の水に沈む、静かな剣", "sum": "静かな知性と表現力。内に切れ味を秘める人。", "core": "真冬の夜の水に沈む剣。傷官の表現力と知性が、庚の硬さに「言葉の切れ味」を与える。十二運「死」の静けさがあり、表は穏やかでも、内側では深く考え抜いているタイプ。", "str": ["知性と表現力", "観察力", "静かな集中力"], "weak": ["言葉が鋭くなりやすい", "内にこもりがち", "神経質な面がある"], "work": "研究・執筆・技術・分析など、深く考える仕事で力を出す。", "love": "知的な会話ができる相手に惹かれる。距離感を大切にする。", "money": "技術と知識で稼ぐタイプ。無駄遣いは少ない。", "roku": "静かな水底で、剣は錆びない。", "good": [{"n": "花蓄", "k": "乙丑", "rel": "丑の住人（六合）"}, {"n": "海結", "k": "壬申", "rel": "申の住人（三合）"}, {"n": "岳躍", "k": "戊辰", "rel": "辰の住人（三合）"}], "clash": [{"n": "剣昼", "k": "庚午", "rel": "午の住人（沖）"}]}, {"no": 38, "k": "辛丑", "n": "珠蓄", "r": "しゅちく", "el": "金", "yy": "陰", "img": "宝石", "br": "丑", "sea": "冬", "epi": "冬の終わりの宝石の磨き手", "catch": "冬の蔵に眠る、磨かれた宝石", "sum": "蓄える力と美意識。静かに価値を高める人。", "core": "冬の蔵の中で眠る宝石。偏印の独自の学びと、養の育成力が合わさり、静かに自分の価値を磨き続けるタイプ。内に食神の穏やかさと比肩の芯もあり、穏やかだが譲らない軸を持っている。", "str": ["蓄積力", "美意識", "独自の学びの深さ"], "weak": ["表に出たがらない", "頑固な面がある", "心配性"], "work": "工芸・研究、管理や目利きが活きる仕事で力を出す。", "love": "静かで深い愛情。時間をかけて信頼を築くタイプ。", "money": "蓄える力と目利きがある。質の良いものへの投資が合う。", "roku": "蔵の中でも、宝石は磨かれている。", "good": [{"n": "樹始", "k": "甲子", "rel": "子の住人（六合）"}, {"n": "野盛", "k": "己巳", "rel": "巳の住人（三合）"}, {"n": "露穫", "k": "癸酉", "rel": "酉の住人（三合）"}], "clash": [{"n": "珠実", "k": "辛未", "rel": "未の住人（沖）"}]}, {"no": 39, "k": "壬寅", "n": "海萌", "r": "かいほう", "el": "水", "yy": "陽", "img": "大海", "br": "寅", "sea": "春", "epi": "早春の大海の旅人", "catch": "早春の芽吹きを運ぶ、大河の流れ", "sum": "表現力と成長力。流れを作る人。", "core": "早春、芽吹きの岸辺を流れる大河。食神の表現力と楽しむ力が、壬のスケールに「人を楽しませる流れ」を与える。病の繊細さは感性の鋭さになり、内に偏財の商才と七殺の推進力も持ち合わせる。", "str": ["表現力", "人を楽しませる力", "商才"], "weak": ["気分の波がある", "飽きやすい", "繊細さが疲れに出やすい"], "work": "エンタメ・企画・営業・教育など、人を楽しませる仕事で強い。", "love": "明るく楽しい関係を作る。自由さも大切にするタイプ。", "money": "偏財の機会を掴み、表現で稼ぐ力がある。お金の出入りは大きめ。", "roku": "流れは、芽吹きを運ぶ。", "good": [{"n": "花種", "k": "乙亥", "rel": "亥の住人（六合）"}, {"n": "剣昼", "k": "庚午", "rel": "午の住人（三合）"}, {"n": "樹守", "k": "甲戌", "rel": "戌の住人（三合）"}], "clash": [{"n": "海結", "k": "壬申", "rel": "申の住人（沖）"}]}, {"no": 40, "k": "癸卯", "n": "露開", "r": "ろかい", "el": "水", "yy": "陰", "img": "雨露", "br": "卯", "sea": "春", "epi": "春の盛りの雨露の届け手", "catch": "春の扉を開く、優しい雨", "sum": "優しい表現力。人の心を開く雨。", "core": "春の盛り、扉を開くように降る雨。食神の穏やかな表現力が、癸の繊細さに「人の心をほぐす力」を与える。長生の伸びやかさがあり、優しい環境でぐんぐん伸びていくタイプ。", "str": ["表現力と優しさ", "共感力", "成長力"], "weak": ["優しさから自分を後回しにしがち", "流されやすい", "心配性"], "work": "教育・接客・カウンセリング・創作など、人の心に触れる仕事で力を出す。", "love": "優しく穏やか。安心できる関係を育てるタイプ。", "money": "表現と人の縁で収入が育つタイプ。堅実さは仕組みで補うと良い。", "roku": "優しい雨は、扉をノックしない。", "good": [{"n": "樹守", "k": "甲戌", "rel": "戌の住人（六合）"}, {"n": "花種", "k": "乙亥", "rel": "亥の住人（三合）"}, {"n": "珠実", "k": "辛未", "rel": "未の住人（三合）"}], "clash": [{"n": "露穫", "k": "癸酉", "rel": "酉の住人（沖）"}]}, {"no": 41, "k": "甲辰", "n": "樹躍", "r": "じゅやく", "el": "木", "yy": "陽", "img": "大樹", "br": "辰", "sea": "春", "epi": "春の終わりの大樹の守り手", "catch": "春の湿った土に根を張る、現実派の大樹", "sum": "現実感覚と蓄える力。地に足のついた成長者。", "core": "春の終わり、水を蓄えた土に根を張る大樹。偏財の現実感覚が、甲の成長欲に「実を結ぶ」という視点を与える。衰の落ち着きがあり、勢いよりも持続力を選ぶタイプ。内に劫財の競争心と正印の学びも持ち合わせる。", "str": ["現実感覚", "持続力", "学ぶ力"], "weak": ["慎重で動きが遅い", "競争心を表に出さない", "頑固な面がある"], "work": "実業・管理・専門職など、地に足のついた仕事で力を出す。", "love": "誠実で安定志向。現実的な将来設計を一緒にできる相手と合う。", "money": "偏財の感覚と蓄える力。堅実な資産形成が得意なタイプ。", "roku": "根を張る深さが、伸びる高さを決める。", "good": [{"n": "露穫", "k": "癸酉", "rel": "酉の住人（六合）"}, {"n": "海結", "k": "壬申", "rel": "申の住人（三合）"}, {"n": "樹始", "k": "甲子", "rel": "子の住人（三合）"}], "clash": [{"n": "樹守", "k": "甲戌", "rel": "戌の住人（沖）"}]}, {"no": 42, "k": "乙巳", "n": "花盛", "r": "かせい", "el": "木", "yy": "陰", "img": "草花", "br": "巳", "sea": "夏", "epi": "初夏の草花の織り手", "catch": "初夏の陽に咲く、表現する花", "sum": "表現力と華やかさ。人を惹きつける花。", "core": "初夏の強い日差しに咲く花。傷官の表現力と美意識が、乙のしなやかさに華やかな発信力を与える。沐浴の不安定さは、気分や環境で表情が変わる繊細さとして表れる。正財の現実感覚と正官の節度が、華やかさを「仕事になる形」に整える。", "str": ["表現力と美意識", "発信力", "現実感覚"], "weak": ["気分の波がある", "言葉が強くなることがある", "飽きやすい"], "work": "美容・ファッション・発信・接客など、センスが活きる仕事で強い。", "love": "華やかで情熱的。注目し合える関係に喜びを感じる。", "money": "正財の堅実さと、表現で稼ぐ力。センスが収入になるタイプ。", "roku": "咲く花は、水やりも忘れずに。", "good": [{"n": "海結", "k": "壬申", "rel": "申の住人（六合）"}, {"n": "露穫", "k": "癸酉", "rel": "酉の住人（三合）"}, {"n": "花蓄", "k": "乙丑", "rel": "丑の住人（三合）"}], "clash": [{"n": "花種", "k": "乙亥", "rel": "亥の住人（沖）"}]}, {"no": 43, "k": "丙午", "n": "陽昼", "r": "ようちゅう", "el": "火", "yy": "陽", "img": "太陽", "br": "午", "sea": "夏", "epi": "真夏の昼の太陽の番人", "catch": "真夏の頂点に立つ、燃える太陽", "sum": "エネルギーの頂点。情熱と存在感の人。", "core": "真夏の昼、頂点に立つ太陽。帝旺の絶頂のエネルギーと、劫財の競争心・独立心が合わさり、存在感と推進力は60タイプの中でも随一。傷官の表現力もあり、自分の言葉で場を動かす。燃えすぎて周りを照らし疲れさせないよう、休む陰も大切になる。", "str": ["推進力と存在感", "独立心", "表現力"], "weak": ["燃え尽きやすい", "人の話を聞くのが苦手な面がある", "衝突しやすい"], "work": "リーダー・起業・営業、表舞台の仕事で力を出す。", "love": "情熱的で直球。対等で強い相手と、好勝負のような関係になる。", "money": "稼ぐ力は強いが、出ていくのも大きい。仕組み化が鍵になる。", "roku": "頂点の太陽こそ、陰の休みを。", "good": [{"n": "珠実", "k": "辛未", "rel": "未の住人（六合）"}, {"n": "陽萌", "k": "丙寅", "rel": "寅の住人（三合）"}, {"n": "樹守", "k": "甲戌", "rel": "戌の住人（三合）"}], "clash": [{"n": "樹始", "k": "甲子", "rel": "子の住人（沖）"}]}, {"no": 44, "k": "丁未", "n": "灯実", "r": "とうじつ", "el": "火", "yy": "陰", "img": "灯火", "br": "未", "sea": "夏", "epi": "夏の終わりの灯りの守り手", "catch": "夏の終わりに実る、温かい灯り", "sum": "温かい表現力と実務力。暮らしを実らせる人。", "core": "夏の終わり、実りの土に灯る灯り。食神の穏やかな表現力と、冠帯の「社会に出ていく意欲」が合わさり、楽しみを形にして人に届けるタイプ。内に比肩の芯と偏印の学びもあり、温かさの中に自分の軸を持っている。", "str": ["表現力と温かさ", "実務力", "前向きな意欲"], "weak": ["楽しさ優先になりがち", "抱え込みやすい", "心配性な面がある"], "work": "食・教育・エンタメ・販売など、人を楽しませる仕事で力を出す。", "love": "温かく楽しい関係を作る。家庭的で安定志向。", "money": "食神の穏やかな稼ぎと実務感覚。生活密着型の収入が安定する。", "roku": "灯りの実りは、分けると増える。", "good": [{"n": "剣昼", "k": "庚午", "rel": "午の住人（六合）"}, {"n": "花種", "k": "乙亥", "rel": "亥の住人（三合）"}, {"n": "灯開", "k": "丁卯", "rel": "卯の住人（三合）"}], "clash": [{"n": "花蓄", "k": "乙丑", "rel": "丑の住人（沖）"}]}, {"no": 45, "k": "戊申", "n": "岳結", "r": "がくけつ", "el": "土", "yy": "陽", "img": "山", "br": "申", "sea": "秋", "epi": "初秋の山の主", "catch": "初秋に実を結ぶ、賢い山", "sum": "表現力と商才。安定感のある実務家。", "core": "初秋、実を結ぶ山。食神の表現力と偏財の商才が、戊の安定感に「動かす力」を与える。病の繊細さは、流れや人の心を読む感度として働く。内に比肩の自立心も強く、自分の山は自分で治めるタイプ。", "str": ["表現力と商才", "安定感", "流れを読む感度"], "weak": ["頑固な面がある", "繊細さが疲れに出やすい", "抱え込みやすい"], "work": "企画・営業・不動産・発信など、安定感と動きの両方が要る仕事で強い。", "love": "頼りがいがあり、楽しい関係を作る。自由さも大切にする。", "money": "偏財の機会を掴み、食神の表現でも稼ぐ。動くほど収入が育つタイプ。", "roku": "山も、実りの季節は動く。", "good": [{"n": "野盛", "k": "己巳", "rel": "巳の住人（六合）"}, {"n": "樹始", "k": "甲子", "rel": "子の住人（三合）"}, {"n": "岳躍", "k": "戊辰", "rel": "辰の住人（三合）"}], "clash": [{"n": "陽萌", "k": "丙寅", "rel": "寅の住人（沖）"}]}, {"no": 46, "k": "己酉", "n": "野穫", "r": "やかく", "el": "土", "yy": "陰", "img": "大地・畑", "br": "酉", "sea": "秋", "epi": "秋の盛りの大地の耕し手", "catch": "秋の実りを運ぶ、確かな大地", "sum": "正確さと表現力。実りを生む実務家。", "core": "秋の盛り、収穫を支える大地。食神の穏やかな表現力と、酉の金の正確さが合わさり、「確かな実り」を生む実務家。長生の伸びやかさがあり、続けるほど評価が積み上がっていくタイプ。", "str": ["正確さ", "表現力", "継続力"], "weak": ["細部へのこだわりが強い", "心配性", "自分のことは後回しになりがち"], "work": "製造・品質管理・食・編集など、正確さと表現が活きる仕事で力を出す。", "love": "誠実で穏やか。日常の実りを一緒に喜べる相手と合う。", "money": "食神の穏やかな稼ぎと堅実さ。コツコツ型の蓄財が合う。", "roku": "大地の実りは、正直に育つ。", "good": [{"n": "岳躍", "k": "戊辰", "rel": "辰の住人（六合）"}, {"n": "野盛", "k": "己巳", "rel": "巳の住人（三合）"}, {"n": "花蓄", "k": "乙丑", "rel": "丑の住人（三合）"}], "clash": [{"n": "灯開", "k": "丁卯", "rel": "卯の住人（沖）"}]}, {"no": 47, "k": "庚戌", "n": "剣守", "r": "けんしゅ", "el": "金", "yy": "陽", "img": "鉄・剣", "br": "戌", "sea": "秋", "epi": "秋の終わりの剣の鍛冶", "catch": "秋の蔵を守る、頑固な剣", "sum": "守りの強さと独自の技術。信頼の番人。", "core": "秋の終わり、蔵を守る剣。偏印の独自の技術と学びが、庚の硬さに「一家言ある専門性」を与える。衰の落ち着きがあり、表立たず静かに守るタイプ。内に劫財の独立心と正官の規律も持ち合わせる。", "str": ["専門性と技術", "守る力", "規律と独立心"], "weak": ["頑固で人と距離を置きがち", "口が重い", "変化が苦手"], "work": "技術職・保守・研究など、専門性と信頼が要る仕事で力を出す。", "love": "不器用だが誠実。時間をかけて少しずつ心を開く。", "money": "技術で稼ぐタイプ。蓄える力もある。", "roku": "守る剣は、鞘の中で研がれる。", "good": [{"n": "灯開", "k": "丁卯", "rel": "卯の住人（六合）"}, {"n": "陽萌", "k": "丙寅", "rel": "寅の住人（三合）"}, {"n": "剣昼", "k": "庚午", "rel": "午の住人（三合）"}], "clash": [{"n": "岳躍", "k": "戊辰", "rel": "辰の住人（沖）"}]}, {"no": 48, "k": "辛亥", "n": "珠種", "r": "しゅしゅ", "el": "金", "yy": "陰", "img": "宝石", "br": "亥", "sea": "冬", "epi": "初冬の宝石の磨き手", "catch": "初冬の水に映る、揺れる宝石", "sum": "繊細な表現力。可能性を宿す宝石。", "core": "初冬の水面に映る宝石。傷官の表現力と美意識が、辛の繊細さに「言葉とセンスの切れ味」を与える。沐浴の不安定さは、環境や出会いで表情が変わる柔らかさとして表れる。正財の現実感覚が、表現を収入に変える支えになる。", "str": ["表現力と美意識", "繊細な感性", "現実感覚"], "weak": ["気分の波がある", "言葉が鋭くなることがある", "環境に左右されやすい"], "work": "創作・美容・発信・接客など、センスが活きる仕事で強い。", "love": "ロマンチックで繊細。心の通う関係を求める。", "money": "正財の堅実さと、表現で稼ぐ力があるタイプ。", "roku": "水に映る光も、宝石のうち。", "good": [{"n": "陽萌", "k": "丙寅", "rel": "寅の住人（六合）"}, {"n": "灯開", "k": "丁卯", "rel": "卯の住人（三合）"}, {"n": "珠実", "k": "辛未", "rel": "未の住人（三合）"}], "clash": [{"n": "野盛", "k": "己巳", "rel": "巳の住人（沖）"}]}, {"no": 49, "k": "壬子", "n": "海始", "r": "かいし", "el": "水", "yy": "陽", "img": "大海", "br": "子", "sea": "冬", "epi": "真冬の夜の大海の旅人", "catch": "真冬の夜に満ちる、大海の頂点", "sum": "スケールの頂点。自由で大きな流れの人。", "core": "真冬の夜に満ちる大海。帝旺の絶頂のエネルギーと劫財の独立心が合わさり、スケールと存在感は60タイプの中でも随一。深く静かな水のように、表は穏やかでも内側の力は大きい。自分の流れは自分で決めるタイプ。", "str": ["スケール感と存在感", "独立心", "流れを読む力"], "weak": ["人の干渉を嫌う", "気分の波が大きい", "約束にルーズな面がある"], "work": "起業・経営・流通、旅や海に関わる仕事など、スケールの大きな場で強い。", "love": "自由を大切にする。対等で自立した相手と長く続く関係を築く。", "money": "お金の出入りが大きい。大きな仕組みを作ると安定するタイプ。", "roku": "満ちた海は、静かに強い。", "good": [{"n": "花蓄", "k": "乙丑", "rel": "丑の住人（六合）"}, {"n": "海結", "k": "壬申", "rel": "申の住人（三合）"}, {"n": "岳躍", "k": "戊辰", "rel": "辰の住人（三合）"}], "clash": [{"n": "剣昼", "k": "庚午", "rel": "午の住人（沖）"}]}, {"no": 50, "k": "癸丑", "n": "露蓄", "r": "ろちく", "el": "水", "yy": "陰", "img": "雨露", "br": "丑", "sea": "冬", "epi": "冬の終わりの雨露の届け手", "catch": "冬の蔵に蓄える、賢い雨", "sum": "蓄える力と堅実さ。静かな実務家。", "core": "冬の蔵に静かに蓄えられる雨。七殺の圧が癸に緊張感と真面目さを与え、冠帯の意欲と合わさって「社会で認められたい」という静かな向上心になる。内に比肩の芯と偏印の学びもあり、静かだが内側は活動的。", "str": ["蓄える力", "向上心", "学ぶ力"], "weak": ["プレッシャーを溜め込みやすい", "自己主張が控えめ", "心配性"], "work": "専門職・事務・研究など、蓄積と正確さが評価される仕事で力を出す。", "love": "誠実で安定志向。信頼を時間をかけて築くタイプ。", "money": "蓄財力が高い。堅実な運用が合う。", "roku": "蓄えた雨は、春の川になる。", "good": [{"n": "樹始", "k": "甲子", "rel": "子の住人（六合）"}, {"n": "野盛", "k": "己巳", "rel": "巳の住人（三合）"}, {"n": "露穫", "k": "癸酉", "rel": "酉の住人（三合）"}], "clash": [{"n": "珠実", "k": "辛未", "rel": "未の住人（沖）"}]}, {"no": 51, "k": "甲寅", "n": "樹萌", "r": "じゅほう", "el": "木", "yy": "陽", "img": "大樹", "br": "寅", "sea": "春", "epi": "早春の大樹の守り手", "catch": "早春に根を張る、若き大樹の王", "sum": "自立と成長の頂点。若く強いリーダー気質。", "core": "早春、自分の根で立つ若い大樹。比肩の自立心と建禄の充実したエネルギーが合わさり、「自分の力で伸びる」ことに迷いがない。内に食神の楽しむ力と偏財の現実感覚もあり、強さの中に余裕と実利感覚を持ち合わせる。", "str": ["自立心と成長力", "余裕のある態度", "現実感覚"], "weak": ["人の助けを借りたがらない", "頑固な面がある", "競争心が強い"], "work": "リーダー・専門職・独立した働き方で力を出す。立ち上げ役も合う。", "love": "対等な関係を好む。自立した相手に惹かれる。", "money": "偏財の感覚があり、実力で稼ぐタイプ。蓄える力も育つ。", "roku": "根で立つ木は、風を恐れない。", "good": [{"n": "花種", "k": "乙亥", "rel": "亥の住人（六合）"}, {"n": "剣昼", "k": "庚午", "rel": "午の住人（三合）"}, {"n": "樹守", "k": "甲戌", "rel": "戌の住人（三合）"}], "clash": [{"n": "海結", "k": "壬申", "rel": "申の住人（沖）"}]}, {"no": 52, "k": "乙卯", "n": "花開", "r": "かかい", "el": "木", "yy": "陰", "img": "草花", "br": "卯", "sea": "春", "epi": "春の盛りの草花の織り手", "catch": "春の盛りに開く、自立した花", "sum": "しなやかな自立心。自分の花を咲かせる人。", "core": "春の盛り、自分の力で開く花。比肩の自立心と建禄の充実が、乙のしなやかさに「人に頼らず咲く」強さを与える。繊細さと芯の強さが同居し、自分の世界を大切にするタイプ。", "str": ["自立心", "しなやかな強さ", "自分の世界を持つ力"], "weak": ["人に頼るのが苦手", "頑固な面がある", "距離を取りすぎることがある"], "work": "独立した働き方・専門職・創作など、自分の世界が活きる仕事で力を出す。", "love": "対等で自立した関係を好む。干渉されると気持ちが冷めやすい。", "money": "自分の力で稼ぐタイプ。コツコツ蓄える力も育つ。", "roku": "開く花は、自分の季節を知っている。", "good": [{"n": "樹守", "k": "甲戌", "rel": "戌の住人（六合）"}, {"n": "花種", "k": "乙亥", "rel": "亥の住人（三合）"}, {"n": "珠実", "k": "辛未", "rel": "未の住人（三合）"}], "clash": [{"n": "露穫", "k": "癸酉", "rel": "酉の住人（沖）"}]}, {"no": 53, "k": "丙辰", "n": "陽躍", "r": "ようやく", "el": "火", "yy": "陽", "img": "太陽", "br": "辰", "sea": "春", "epi": "春の終わりの太陽の番人", "catch": "春の土を照らす、実りの太陽", "sum": "表現力と実務力。実らせる太陽。", "core": "春の終わり、水を蓄えた土を照らす太陽。食神の表現力と、冠帯の「社会に出ていく意欲」が合わさり、楽しみを実らせる力になる。内に正印の学びと正官の節度もあり、明るさの中に知性と品格を持ち合わせる。", "str": ["表現力と実務力", "知性", "前向きな意欲"], "weak": ["抱え込みやすい", "楽しさ優先になる面がある", "頑固な面がある"], "work": "教育・食・企画・発信など、人を楽しませ実らせる仕事で強い。", "love": "明るく温かい関係を作る。知的な相手に惹かれる。", "money": "食神の穏やかな稼ぎと堅実さ。楽しみを仕事に変えられるタイプ。", "roku": "照らす土には、実りが約束される。", "good": [{"n": "露穫", "k": "癸酉", "rel": "酉の住人（六合）"}, {"n": "海結", "k": "壬申", "rel": "申の住人（三合）"}, {"n": "樹始", "k": "甲子", "rel": "子の住人（三合）"}], "clash": [{"n": "樹守", "k": "甲戌", "rel": "戌の住人（沖）"}]}, {"no": 54, "k": "丁巳", "n": "灯盛", "r": "とうせい", "el": "火", "yy": "陰", "img": "灯火", "br": "巳", "sea": "夏", "epi": "初夏の灯りの守り手", "catch": "初夏に燃える、情熱の灯り", "sum": "情熱と表現力。燃えるような存在感。", "core": "初夏、最も強く燃える灯り。劫財の競争心と帝旺の絶頂のエネルギーが、丁の繊細な灯りに「負けたくない情熱」を与える。傷官の表現力も鋭く、正財の現実感覚が情熱を結果に変える支えになる。", "str": ["情熱と推進力", "表現力", "現実感覚"], "weak": ["燃え尽きやすい", "衝突しやすい", "言葉が強くなることがある"], "work": "表舞台・営業・クリエイティブなど、情熱が力になる仕事で強い。", "love": "情熱的で直球。対等で強い相手と燃えるような関係になる。", "money": "正財の堅実さと、情熱で稼ぐ力。お金の出入りは激しめ。", "roku": "燃える灯りこそ、油を絶やすな。", "good": [{"n": "海結", "k": "壬申", "rel": "申の住人（六合）"}, {"n": "露穫", "k": "癸酉", "rel": "酉の住人（三合）"}, {"n": "花蓄", "k": "乙丑", "rel": "丑の住人（三合）"}], "clash": [{"n": "花種", "k": "乙亥", "rel": "亥の住人（沖）"}]}, {"no": 55, "k": "戊午", "n": "岳昼", "r": "がくちゅう", "el": "土", "yy": "陽", "img": "山", "br": "午", "sea": "夏", "epi": "真夏の昼の山の主", "catch": "真夏の陽を頂く、山の頂点", "sum": "存在感と安定感の頂点。頼れる主。", "core": "真夏の太陽を頂く山。正印の学びと知恵が山の安定感に深みを与え、帝旺の絶頂のエネルギーが存在感を最大にする。内に劫財の独立心もあり、「主」としての風格を持つタイプ。", "str": ["存在感と安定感", "知恵と学び", "独立心"], "weak": ["頑固で動かない", "人の意見を聞きにくい", "抱え込みやすい"], "work": "経営・管理・教育など、中心に立つ役割で力を出す。", "love": "頼りがいがあり誠実。相手を守る意識が強い。", "money": "学びと信用で稼ぐタイプ。蓄える力も強い。", "roku": "頂きの山は、静かに皆を見ている。", "good": [{"n": "珠実", "k": "辛未", "rel": "未の住人（六合）"}, {"n": "陽萌", "k": "丙寅", "rel": "寅の住人（三合）"}, {"n": "樹守", "k": "甲戌", "rel": "戌の住人（三合）"}], "clash": [{"n": "樹始", "k": "甲子", "rel": "子の住人（沖）"}]}, {"no": 56, "k": "己未", "n": "野実", "r": "やじつ", "el": "土", "yy": "陰", "img": "大地・畑", "br": "未", "sea": "夏", "epi": "夏の終わりの大地の耕し手", "catch": "夏の終わりに実る、豊かな大地", "sum": "実務力と蓄積力。実らせる大地。", "core": "夏の終わり、実りを宿す大地。比肩の自立心と冠帯の意欲が合わさり、自分の畑を自分の手で実らせるタイプ。内に偏印の学びと七殺の緊張感もあり、穏やかさの裏に向上心と真面目さを持ち合わせる。", "str": ["実務力と蓄積力", "自立心", "向上心"], "weak": ["頑固な面がある", "抱え込みやすい", "心配性"], "work": "農業・製造・管理・教育など、蓄積と実務の仕事で力を出す。", "love": "誠実で家庭的。日常を一緒に実らせる関係を好む。", "money": "蓄える力が高い。コツコツ型の資産形成が合う。", "roku": "大地の実りは、焦らず育つ。", "good": [{"n": "剣昼", "k": "庚午", "rel": "午の住人（六合）"}, {"n": "花種", "k": "乙亥", "rel": "亥の住人（三合）"}, {"n": "灯開", "k": "丁卯", "rel": "卯の住人（三合）"}], "clash": [{"n": "花蓄", "k": "乙丑", "rel": "丑の住人（沖）"}]}, {"no": 57, "k": "庚申", "n": "剣結", "r": "けんけつ", "el": "金", "yy": "陽", "img": "鉄・剣", "br": "申", "sea": "秋", "epi": "初秋の剣の鍛冶", "catch": "初秋に実を結ぶ、職人の剣", "sum": "技術と自立心。実を結ぶ職人。", "core": "初秋、実を結ぶ季節の剣。比肩の自立心と建禄の充実したエネルギーが、庚に「自分の腕で立つ」職人の強さを与える。内に食神の表現力と偏印の独自の学びもあり、技術を楽しみながら磨いていくタイプ。", "str": ["技術力と自立心", "表現力", "独自の工夫力"], "weak": ["頑固で人の助けを借りない", "衝突しやすい面がある", "融通が利きにくい"], "work": "技術職・職人・独立した働き方で力を出す。", "love": "不器用だが誠実。対等な関係を好む。", "money": "技術で稼ぐタイプ。蓄える力も育つ。", "roku": "腕で立つ剣は、錆びを知らない。", "good": [{"n": "野盛", "k": "己巳", "rel": "巳の住人（六合）"}, {"n": "樹始", "k": "甲子", "rel": "子の住人（三合）"}, {"n": "岳躍", "k": "戊辰", "rel": "辰の住人（三合）"}], "clash": [{"n": "陽萌", "k": "丙寅", "rel": "寅の住人（沖）"}]}, {"no": 58, "k": "辛酉", "n": "珠穫", "r": "しゅかく", "el": "金", "yy": "陰", "img": "宝石", "br": "酉", "sea": "秋", "epi": "秋の盛りの宝石の磨き手", "catch": "秋に収穫される、完成した宝石", "sum": "完成度と美意識の頂点。磨き上げられた人。", "core": "秋の盛り、収穫の季節に完成する宝石。比肩の自立心と建禄の充実が、辛の美意識に「自分の価値は自分で決める」強さを与える。細部まで磨き上げる、完成度へのこだわりが核にある。", "str": ["完成度へのこだわり", "美意識", "自立心"], "weak": ["完璧主義になりやすい", "人に頼らない", "神経質な面がある"], "work": "工芸・美容・品質管理・専門職など、完成度が問われる仕事で力を出す。", "love": "理想が高く、品のある相手に惹かれる。対等な関係を好む。", "money": "技術とセンスで稼ぐタイプ。質への投資を惜しまない。", "roku": "完成した輝きは、誰にも曇らせない。", "good": [{"n": "岳躍", "k": "戊辰", "rel": "辰の住人（六合）"}, {"n": "野盛", "k": "己巳", "rel": "巳の住人（三合）"}, {"n": "花蓄", "k": "乙丑", "rel": "丑の住人（三合）"}], "clash": [{"n": "灯開", "k": "丁卯", "rel": "卯の住人（沖）"}]}, {"no": 59, "k": "壬戌", "n": "海守", "r": "かいしゅ", "el": "水", "yy": "陽", "img": "大海", "br": "戌", "sea": "秋", "epi": "秋の終わりの大海の旅人", "catch": "秋の蔵を潤す、守る大海", "sum": "守る力と知恵。大きな器の人。", "core": "秋の終わり、蔵を潤す大海。七殺の厳しさが壬に「守るべきものへの責任感」を与え、冠帯の意欲と合わさって、大きな器で人や財産を守るタイプ。内に正印の学びと正財の堅実さもあり、スケールの大きさと実務感覚を両立する。", "str": ["守る力と器の大きさ", "学ぶ力", "堅実さ"], "weak": ["責任を抱え込みすぎる", "頑固な面がある", "プレッシャーに弱い一面がある"], "work": "経営・管理・教育・インフラなど、大きな枠組みを守る仕事で強い。", "love": "包容力があり誠実。相手を守り育てる関係を築く。", "money": "正財の堅実さと大きな流れ。蓄える力も育つタイプ。", "roku": "大きな器は、守るためにある。", "good": [{"n": "灯開", "k": "丁卯", "rel": "卯の住人（六合）"}, {"n": "陽萌", "k": "丙寅", "rel": "寅の住人（三合）"}, {"n": "剣昼", "k": "庚午", "rel": "午の住人（三合）"}], "clash": [{"n": "岳躍", "k": "戊辰", "rel": "辰の住人（沖）"}]}, {"no": 60, "k": "癸亥", "n": "露種", "r": "ろしゅ", "el": "水", "yy": "陰", "img": "雨露", "br": "亥", "sea": "冬", "epi": "初冬の雨露の届け手", "catch": "初冬に種を宿す、満ちる雨", "sum": "エネルギーと可能性。静かに満ちる人。", "core": "初冬、種を宿す水辺に満ちる雨。劫財の独立心と帝旺の絶頂のエネルギーが、癸の繊細さに「静かだが強い」存在感を与える。傷官の表現力も鋭く、内に秘めた言葉とセンスが光る。可能性を宿し、次の季節を開くタイプ。", "str": ["独立心と存在感", "表現力", "可能性の大きさ"], "weak": ["人の干渉を嫌う", "気分の波がある", "言葉が鋭くなることがある"], "work": "独立した働き方・創作・専門職など、自分の流れを作る仕事で力を出す。", "love": "自由と対等さを求める。心が通う相手と深く結ばれる。", "money": "表現と独立で稼ぐタイプ。お金の出入りは大きめ。", "roku": "種を宿す雨は、次の季節の始まり。", "good": [{"n": "陽萌", "k": "丙寅", "rel": "寅の住人（六合）"}, {"n": "灯開", "k": "丁卯", "rel": "卯の住人（三合）"}, {"n": "珠実", "k": "辛未", "rel": "未の住人（三合）"}], "clash": [{"n": "野盛", "k": "己巳", "rel": "巳の住人（沖）"}]}];
+    </script>
+    <script>
+      (function(){
+        "use strict";
+        var STEMS=[
+          {c:"甲",el:"木",yy:"陽",img:"大樹"},{c:"乙",el:"木",yy:"陰",img:"草花"},
+          {c:"丙",el:"火",yy:"陽",img:"太陽"},{c:"丁",el:"火",yy:"陰",img:"灯火"},
+          {c:"戊",el:"土",yy:"陽",img:"山"},{c:"己",el:"土",yy:"陰",img:"大地"},
+          {c:"庚",el:"金",yy:"陽",img:"剣"},{c:"辛",el:"金",yy:"陰",img:"宝石"},
+          {c:"壬",el:"水",yy:"陽",img:"大海"},{c:"癸",el:"水",yy:"陰",img:"雨露"}
+        ];
+        var BRANCHES=["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
+        var EL_ORDER=["木","火","土","金","水"];
+        var EL_COLOR={"木":"var(--wood)","火":"var(--fire)","土":"var(--earth)","金":"var(--metal)","水":"var(--water)"};
+        var BY_KANSHI={}; RESIDENTS.forEach(function(r){BY_KANSHI[r.k]=r;});
+        function pad(n){return (n<10?"0":"")+n;}
+        function imgSrc(r){return "assets/residents/res-"+pad(r.no)+".webp";}
+        function esc(s){return String(s).replace(/[&<>"]/g,function(m){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m];});}
+
+        /* ---- 日柱計算（命式ツールと同じ方式：ユリウス通日 + 0時切り替え） ---- */
+        function daysFromCivil(y,m,d){
+          var yy = m<=2 ? y-1 : y;
+          var era = Math.floor((yy>=0?yy:yy-399)/400);
+          var yoe = yy - era*400;
+          var mp = (m+9)%12;
+          var doy = Math.floor((153*mp+2)/5)+d-1;
+          var doe = yoe*365 + Math.floor(yoe/4) - Math.floor(yoe/100) + doy;
+          return era*146097 + doe - 719468;
+        }
+        function dayIndex60(y,m,d){
+          var jdn = daysFromCivil(y,m,d)+2440588;
+          return (((jdn+49)%60)+60)%60;
+        }
+        function kanshiOf(y,m,d){
+          var i=dayIndex60(y,m,d);
+          return STEMS[i%10].c + BRANCHES[i%12];
+        }
+        function todayJST(){
+          var fmt=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit"});
+          var parts=fmt.formatToParts(new Date());
+          var o={}; parts.forEach(function(p){o[p.type]=p.value;});
+          return {y:+o.year,m:+o.month,d:+o.day};
+        }
+        var WEEK=["日","月","火","水","木","金","土"];
+        function weekdayOf(y,m,d){
+          var dt=new Date(Date.UTC(y,m-1,d));
+          return WEEK[dt.getUTCDay()];
+        }
+
+        /* ---- ランキング計算（ranking-rule v1） ---- */
+        function stemScore(dayEl,resEl){
+          if(dayEl===resEl) return {s:1,label:"同じ五行（比和）"};
+          var di=EL_ORDER.indexOf(dayEl), ri=EL_ORDER.indexOf(resEl);
+          if((di+1)%5===ri) return {s:2,label:"相生（今日の干が住人を生む）"};
+          if((ri+1)%5===di) return {s:1,label:"相生（住人が今日の干を支える）"};
+          if((di+2)%5===ri) return {s:-2,label:"相剋（今日の干が住人を剋す）"};
+          return {s:-1,label:"相剋（住人が今日の干を剋す）"};
+        }
+        var ROKUGOU=[["子","丑"],["寅","亥"],["卯","戌"],["辰","酉"],["巳","申"],["午","未"]];
+        var CHU=[["子","午"],["丑","未"],["寅","申"],["卯","酉"],["辰","戌"],["巳","亥"]];
+        var GAI=[["子","未"],["丑","午"],["寅","巳"],["卯","辰"],["申","亥"],["酉","戌"]];
+        var SANGOU=[["申","子","辰"],["亥","卯","未"],["寅","午","戌"],["巳","酉","丑"]];
+        var KEI_GROUPS=[["寅","巳","申"],["丑","戌","未"]];
+        function pairIn(list,a,b){for(var i=0;i<list.length;i++){if((list[i][0]===a&&list[i][1]===b)||(list[i][0]===b&&list[i][1]===a))return true;}return false;}
+        function branchScore(dayBr,resBr){
+          if(dayBr===resBr){
+            if(["辰","午","酉","亥"].indexOf(dayBr)>=0) return {s:-1,label:"同じ支（伏吟）＋自刑"};
+            return {s:1,label:"同じ支（伏吟）"};
+          }
+          if(pairIn(ROKUGOU,dayBr,resBr)) return {s:3,label:"六合"};
+          for(var i=0;i<SANGOU.length;i++){ if(SANGOU[i].indexOf(dayBr)>=0 && SANGOU[i].indexOf(resBr)>=0) return {s:2,label:"三合・半合"}; }
+          if(pairIn(CHU,dayBr,resBr)) return {s:-3,label:"沖"};
+          if(pairIn(GAI,dayBr,resBr)) return {s:-2,label:"害"};
+          for(var j=0;j<KEI_GROUPS.length;j++){ if(KEI_GROUPS[j].indexOf(dayBr)>=0 && KEI_GROUPS[j].indexOf(resBr)>=0) return {s:-2,label:"刑"}; }
+          if((dayBr==="子"&&resBr==="卯")||(dayBr==="卯"&&resBr==="子")) return {s:-2,label:"刑"};
+          return {s:0,label:"特別な関係なし"};
+        }
+        function ranking(y,m,d){
+          var idx=dayIndex60(y,m,d);
+          var dayStem=STEMS[idx%10], dayBr=BRANCHES[idx%12];
+          var rows=RESIDENTS.map(function(r){
+            var rs=STEMS[(r.no-1)%10];
+            var ss=stemScore(dayStem.el,rs.el);
+            var bs=branchScore(dayBr,r.br);
+            return {r:r,total:ss.s+bs.s,ss:ss,bs:bs};
+          });
+          rows.sort(function(a,b){ if(b.total!==a.total) return b.total-a.total; if(b.bs.s!==a.bs.s) return b.bs.s-a.bs.s; return a.r.no-b.r.no; });
+          return {rows:rows,dayStem:dayStem,dayBr:dayBr,kanshi:dayStem.c+dayBr};
+        }
+
+        var THEMES={
+          "木":{t:"芽吹きと学びの日",body:"今日の干は木。新しいことを吸収し、伸びていく力に追い風が吹く日です。大きく動くより、学びと準備に時間を使うと後の伸びが変わります。",acts:["学びを1つ進める","芽吹きメモを書く","緑に触れる"]},
+          "火":{t:"照らして、伝える日",body:"今日の干は火。気持ちや考えを表に出すほど流れが明るくなる日です。伝えたいことは短く、明るく。熱が上がりすぎたら一呼吸置くのがコツです。",acts:["伝えたい事を1つ言う","明るい色を身につける","早めに休む"]},
+          "土":{t:"蓄えて、整える日",body:"今日の干は土。足元を固めることに向く日です。片づけ、貯蓄、段取りなど、地味でも残る一手が明日の安心につながります。",acts:["1か所だけ片づける","お金の記録をつける","温かい食事をとる"]},
+          "金":{t:"磨いて、研ぐ日",body:"今日の干は金。仕上げと見直しの精度が上がる日です。やることを増やすより、今あるものを磨く・整える・手放す判断が冴えます。",acts:["仕上げを1つ終わらせる","持ち物を見直す","言葉を選んで話す"]},
+          "水":{t:"流れを読み、潤す日",body:"今日の干は水。情報と人の流れを読む力が高まる日です。決め急がず、流れの向きを見てから動くと、無理なく進めます。",acts:["情報を集めてから決める","水をしっかり飲む","静かな時間を10分"]}
+        };
+
+        /* ---- 今日の運勢の描画 ---- */
+        var datePick=document.getElementById("datePick");
+        var T=todayJST();
+        function iso(y,m,d){return y+"-"+pad(m)+"-"+pad(d);}
+        datePick.value=iso(T.y,T.m,T.d);
+        datePick.min="1920-01-01"; datePick.max="2100-12-31";
+
+        function renderDay(y,m,d){
+          var rk=ranking(y,m,d);
+          var top=rk.rows[0];
+          var dateStr=y+"年"+m+"月"+d+"日（"+weekdayOf(y,m,d)+"）";
+          document.getElementById("heroDate").textContent=dateStr;
+          document.getElementById("heroGz").textContent="今日の干支 "+rk.kanshi;
+          document.getElementById("heroTopLine").innerHTML="今日の住人1位は <b>"+esc(top.r.n)+"（"+esc(top.r.k)+"）</b> ― "+esc(top.r.catch);
+          var th=THEMES[rk.dayStem.el];
+          document.getElementById("dayTheme").innerHTML=
+            "<h3><span class='gz'>"+esc(rk.kanshi)+"</span> ― "+esc(th.t)+"</h3><p>"+esc(th.body)+"</p>"+
+            "<div class='acts'>"+th.acts.map(function(a){return "<span class='act'>"+esc(a)+"</span>";}).join("")+"</div>";
+          var r=top.r;
+          var reason="今日の干 <b>"+esc(rk.dayStem.c)+"（"+esc(rk.dayStem.el)+"）</b>と "+esc(r.n)+" の干 <b>"+esc(STEMS[(r.no-1)%10].c)+"（"+esc(r.el)+"）</b>は「"+esc(top.ss.label)+"」で "+(top.ss.s>=0?"+":"")+top.ss.s+"点、日支 <b>"+esc(rk.dayBr)+"</b> と <b>"+esc(r.br)+"</b> は「"+esc(top.bs.label)+"」で "+(top.bs.s>=0?"+":"")+top.bs.s+"点。合計 "+top.total+"点で、60人の中で今日いちばん追い風の組み合わせです。";
+          document.getElementById("top1Card").innerHTML=
+            "<div class='imgbox'><img src='"+imgSrc(r)+"' alt='"+esc(r.n)+"のイラスト' width='640' height='427' /><span class='rank-badge'>今日の住人 ・ 1位</span></div>"+
+            "<div class='body'>"+
+            "<p class='name'>"+esc(r.n)+"<span class='reading'>"+esc(r.r)+"｜"+esc(r.k)+"</span></p>"+
+            "<div class='chips'><span class='chip'><span class='dot' style='--c:"+EL_COLOR[r.el]+"'></span>"+esc(r.el)+"・"+esc(r.yy)+"（"+esc(r.img)+"）</span><span class='chip'>季節："+esc(r.sea)+"</span><span class='chip'>No."+pad(r.no)+"</span></div>"+
+            "<p class='catch'>"+esc(r.catch)+"</p>"+
+            "<p style='margin:0;color:var(--ink-soft)'>"+esc(r.sum)+"</p>"+
+            "<div class='reason'><b>なぜ今日1位？</b><br />"+reason+"</div>"+
+            "<button class='btn ghost' type='button' data-open='"+esc(r.k)+"'>"+esc(r.n)+"の図鑑を開く</button>"+
+            "<div class='roku-line'><span class='who'>ろくちゃんからの一言</span><p>「"+esc(r.roku)+"」</p></div>"+
+            "</div>";
+          document.getElementById("rankTitle").textContent="住人ランキング TOP5（"+m+"月"+d+"日）";
+          document.getElementById("rankList").innerHTML=rk.rows.slice(0,5).map(function(row,i){
+            var rr=row.r;
+            return "<li data-open='"+esc(rr.k)+"' tabindex='0' role='button' aria-label='"+esc(rr.n)+"の図鑑を開く'>"+
+              "<span class='rank-num'>"+(i+1)+"</span>"+
+              "<img src='"+imgSrc(rr)+"' alt='' loading='lazy' style='--c:"+EL_COLOR[rr.el]+";border-color:"+EL_COLOR[rr.el]+"' />"+
+              "<span><span class='rname'>"+esc(rr.n)+"</span><br /><span class='rmeta'>"+esc(rr.k)+" ・ "+esc(row.bs.label)+"</span></span>"+
+              "<span class='score'>"+row.total+"点</span></li>";
+          }).join("");
+          var worst=rk.rows.slice(-3).reverse();
+          document.getElementById("worstList").innerHTML=worst.map(function(row){
+            return "<b>"+esc(row.r.n)+"</b>（"+esc(row.r.k)+"）";
+          }).join(" ・ ");
+          bindOpeners(document.getElementById("today"));
+        }
+        datePick.addEventListener("change",function(){
+          if(!datePick.value) return;
+          var p=datePick.value.split("-");
+          renderDay(+p[0],+p[1],+p[2]);
+        });
+        document.getElementById("backToday").addEventListener("click",function(){
+          var t=todayJST(); datePick.value=iso(t.y,t.m,t.d); renderDay(t.y,t.m,t.d);
+        });
+        renderDay(T.y,T.m,T.d);
+
+        /* ---- あなたの住人 ---- */
+        var birthBtn=document.getElementById("birthBtn");
+        birthBtn.addEventListener("click",function(){
+          var v=document.getElementById("birthInput").value;
+          var box=document.getElementById("finderResult");
+          if(!v){ box.innerHTML="<div class='finder-empty'>生年月日を選んでから、もう一度押してください。</div>"; return; }
+          var p=v.split("-");
+          var k=kanshiOf(+p[0],+p[1],+p[2]);
+          var r=BY_KANSHI[k];
+          box.innerHTML=
+            "<div class='card res-mini' data-open='"+esc(r.k)+"' tabindex='0' role='button' aria-label='"+esc(r.n)+"の図鑑を開く'>"+
+            "<img src='"+imgSrc(r)+"' alt='"+esc(r.n)+"のイラスト' style='border-color:"+EL_COLOR[r.el]+"' />"+
+            "<span><span class='n'>"+esc(r.n)+"<span style='font-size:14px;color:var(--ink-soft);font-weight:500'>　"+esc(r.r)+"｜日柱 "+esc(r.k)+"</span></span>"+
+            "<span class='c' style='display:block'>"+esc(r.catch)+"<br />タップで図鑑が開きます。中心星や大運まで知りたい方は、左の命式ツール・プチ鑑定へ。</span></span></div>";
+          bindOpeners(box);
+        });
+
+        /* ---- 図鑑 ---- */
+        var curEl="全て";
+        var ELS=["全て","木","火","土","金","水"];
+        var elf=document.getElementById("elFilters");
+        elf.innerHTML=ELS.map(function(e){
+          var dot=e==="全て"?"":"<span class='dot' style='--c:"+EL_COLOR[e]+"'></span>";
+          return "<button type='button' class='fchip' data-el='"+e+"' aria-pressed='"+(e==="全て")+"'>"+dot+e+"</button>";
+        }).join("");
+        elf.addEventListener("click",function(ev){
+          var b=ev.target.closest("[data-el]"); if(!b) return;
+          curEl=b.getAttribute("data-el");
+          elf.querySelectorAll(".fchip").forEach(function(c){c.setAttribute("aria-pressed",String(c.getAttribute("data-el")===curEl));});
+          renderGrid();
+        });
+        document.getElementById("searchBox").addEventListener("input",renderGrid);
+        function renderGrid(){
+          var q=document.getElementById("searchBox").value.trim();
+          var list=RESIDENTS.filter(function(r){
+            if(curEl!=="全て" && r.el!==curEl) return false;
+            if(!q) return true;
+            return (r.n+r.r+r.k+r.catch+r.epi).indexOf(q)>=0;
+          });
+          document.getElementById("countLine").textContent=list.length+"人の住人を表示中（全60人）";
+          document.getElementById("resGrid").innerHTML=list.map(function(r){
+            return "<button type='button' class='rcard' data-open='"+esc(r.k)+"' aria-label='"+esc(r.n)+"の詳細'>"+
+              "<span class='thumb'><img src='"+imgSrc(r)+"' alt='"+esc(r.n)+"のイラスト' loading='lazy' width='640' height='427' /><span class='no'>No."+pad(r.no)+"</span></span>"+
+              "<span class='bd' style='display:block'><span class='nm'>"+esc(r.n)+"<span class='rd'>"+esc(r.r)+"</span></span>"+
+              "<span class='gz'><span class='dot' style='--c:"+EL_COLOR[r.el]+"'></span>"+esc(r.k)+" ・ "+esc(r.el)+"・"+esc(r.yy)+" ・ "+esc(r.sea)+"</span>"+
+              "<span class='ct' style='display:block'>"+esc(r.catch)+"</span></span></button>";
+          }).join("") || "<p style='color:var(--ink-faint)'>見つかりませんでした。名前・読み・干支を変えて試してみてください。</p>";
+          bindOpeners(document.getElementById("resGrid"));
+        }
+        renderGrid();
+
+        /* ---- 詳細シート ---- */
+        var overlay=document.getElementById("overlay");
+        var sheet=document.getElementById("sheet");
+        function matchBtns(arr){
+          if(!arr||!arr.length) return "<p>―</p>";
+          return "<div class='tagrow'>"+arr.map(function(g){
+            var m=BY_KANSHI[g.k];
+            var im=m?"<img src='"+imgSrc(m)+"' alt='' loading='lazy' />":"";
+            return "<button type='button' class='matchbtn' data-open='"+esc(g.k)+"'>"+im+esc(g.n)+" <small>"+esc(g.k)+"・"+esc(g.rel)+"</small></button>";
+          }).join("")+"</div>";
+        }
+        function openResident(k){
+          var r=BY_KANSHI[k]; if(!r) return;
+          sheet.innerHTML=
+            "<div class='heroimg'><img src='"+imgSrc(r)+"' alt='"+esc(r.n)+"のイラスト' /><button class='close' type='button' id='sheetClose' aria-label='閉じる'>✕</button></div>"+
+            "<div class='inner'>"+
+            "<h3>"+esc(r.n)+"<span class='reading'>"+esc(r.r)+"</span></h3>"+
+            "<p class='epi'>"+esc(r.epi)+"</p>"+
+            "<div class='chips'><span class='chip'><span class='dot' style='--c:"+EL_COLOR[r.el]+"'></span>日柱 "+esc(r.k)+"</span><span class='chip'>"+esc(r.el)+"・"+esc(r.yy)+"（"+esc(r.img)+"）</span><span class='chip'>季節："+esc(r.sea)+"</span><span class='chip'>No."+pad(r.no)+" / 60</span></div>"+
+            "<p class='catch' style='font-size:19px'>"+esc(r.catch)+"</p>"+
+            "<h4>性格の核</h4><p>"+esc(r.core)+"</p>"+
+            "<h4>長所</h4><ul>"+r.str.map(function(s){return "<li>"+esc(s)+"</li>";}).join("")+"</ul>"+
+            "<h4>つまずきどころ</h4><ul>"+r.weak.map(function(s){return "<li>"+esc(s)+"</li>";}).join("")+"</ul>"+
+            "<h4>仕事の進め方</h4><p>"+esc(r.work)+"</p>"+
+            "<h4>恋愛の傾向</h4><p>"+esc(r.love)+"</p>"+
+            "<h4>金運の傾向</h4><p>"+esc(r.money)+"</p>"+
+            "<h4>相性の良い住人</h4>"+matchBtns(r.good)+
+            "<h4>ぶつかりやすい住人</h4>"+matchBtns(r.clash)+
+            "<p style='font-size:13px;color:var(--ink-faint);margin-top:6px'>沖は「悪い相性」ではなく、刺激と変化の関係として読みます。</p>"+
+            "<div class='roku-line'><span class='who'>ろくちゃんからの一言</span><p>「"+esc(r.roku)+"」</p></div>"+
+            "</div>";
+          overlay.classList.add("open");
+          document.body.style.overflow="hidden";
+          document.getElementById("sheetClose").addEventListener("click",closeSheet);
+          bindOpeners(sheet);
+          sheet.scrollTop=0;
+        }
+        function closeSheet(){ overlay.classList.remove("open"); document.body.style.overflow=""; }
+        overlay.addEventListener("click",function(ev){ if(ev.target===overlay) closeSheet(); });
+        document.addEventListener("keydown",function(ev){ if(ev.key==="Escape") closeSheet(); });
+        function bindOpeners(root){
+          root.querySelectorAll("[data-open]").forEach(function(el){
+            if(el.dataset.bound) return; el.dataset.bound="1";
+            el.addEventListener("click",function(){ openResident(el.getAttribute("data-open")); });
+            el.addEventListener("keydown",function(ev){ if(ev.key==="Enter"||ev.key===" "){ ev.preventDefault(); openResident(el.getAttribute("data-open")); } });
+          });
+        }
+        bindOpeners(document);
+      })();
+    </script>
+  </body>
+</html>
